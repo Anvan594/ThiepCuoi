@@ -331,6 +331,7 @@ a, button, .btn, [role="button"] {
   margin: 0;
   color: var(--muted);
   font-size: 12.5px;
+  line-height: 1.65;
 }
 
 .journey-flower {
@@ -625,6 +626,18 @@ button:disabled,
 }
 
 /* ===== FORMS (RSVP & GUESTBOOK) ===== */
+
+.field-disabled {
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+
+.field select:disabled {
+  background-color: #f3ecee;
+  color: #9b888e;
+  cursor: not-allowed;
+}
+
 .rsvp,
 .comment-wall {
   max-width: 560px;
@@ -961,6 +974,31 @@ body.gift-modal-open {
 }
 
 /* ===== FOOTER & FLOATING CONTROLS ===== */
+
+.auto-scroll-btn {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  top: max(16px, env(safe-area-inset-top));
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  z-index: 40;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.auto-scroll-btn span,
+.auto-scroll-btn::first-line {
+  line-height: 1;
+}
+
+.auto-scroll-btn.is-scrolling {
+  background: linear-gradient(105deg, #9b3b55 0%, #781d2a 100%);
+  box-shadow: 0 8px 22px rgba(120, 29, 42, 0.34);
+}
+
 .footer {
   background: var(--wine);
   color: #fff0ed;
@@ -1281,6 +1319,16 @@ body.gift-modal-open {
     top: max(12px, env(safe-area-inset-top));
     font-size: 16px;
   }
+
+  .auto-scroll-btn {
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+    left: max(12px, env(safe-area-inset-left));
+    top: max(12px, env(safe-area-inset-top));
+    font-size: 14px;
+    line-height: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1312,7 +1360,7 @@ body.gift-modal-open {
         <div class="journey-icon"><span>⌂</span></div>
         <span class="journey-label">GIA ĐÌNH CHÚ RỂ</span>
         <h3>Nhà Trai</h3>
-        <p>Gia đình chú rể</p>
+        <p>Ông:Nguyễn Văn Đức<br>Bà:Lê Thị Thúy Huyền</p>
         <span class="journey-flower">❀</span>
       </article>
       <div class="journey-connection" aria-hidden="true">
@@ -1322,7 +1370,7 @@ body.gift-modal-open {
         <div class="journey-icon"><span>⌂</span></div>
         <span class="journey-label">GIA ĐÌNH CÔ DÂU</span>
         <h3>Nhà Gái</h3>
-        <p>Gia đình cô dâu</p>
+        <p>Ông:Khổng Hữu Bảy<br>Bà:Thủy</p>
         <span class="journey-flower">❀</span>
       </article>
     </div>
@@ -1332,7 +1380,7 @@ body.gift-modal-open {
 <section class="section reveal"><div class="section-tag">Save the date</div><h2>Ngày chúng mình chung đôi</h2><p class="sub">Sự hiện diện của bạn là niềm vui và niềm hạnh phúc lớn đối với gia đình chúng mình.</p><div class="calendar"><div class="month" id="calendarMonth">THÁNG 07 · 2027</div><div class="days" id="calendarDays"></div><div class="date-big" id="calendarDate">04</div><div id="calendarWeekday">THỨ BẢY</div></div><div class="countdown" id="countdown"><div class="timebox"><b id="dd">00</b><small>NGÀY</small></div><div class="timebox"><b id="hh">00</b><small>GIỜ</small></div><div class="timebox"><b id="mm">00</b><small>PHÚT</small></div><div class="timebox"><b id="ss">00</b><small>GIÂY</small></div></div></section>
 <section class="section reveal" id="story"><div class="section-tag">Our memories</div><h2>Khoảnh khắc yêu thương</h2><p class="sub">Mỗi bức ảnh là một kỷ niệm, mỗi khoảnh khắc là một điều chúng mình muốn lưu giữ mãi.</p><div class="gallery"><img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=900" alt="Ảnh cưới 1"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=900" alt="Ảnh cưới 2"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=900" alt="Ảnh cưới 3"><img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=900" alt="Ảnh cưới 4"></div></section>
 <section class="section reveal" id="invitation"><div class="section-tag">The invitation</div><h2>Lời mời trân trọng</h2><img class="feature-photo" src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=1000" alt="Cô dâu chú rể"><p class="sub">Hai bên gia đình trân trọng kính mời quý khách đến chung vui và chứng kiến khoảnh khắc hạnh phúc trong ngày trọng đại của chúng mình.</p><div class="details"><div class="detail"><div class="ico">🕊️</div><h3>Thời gian</h3><p id="eventTime">10:30 · Thứ Bảy<br>Ngày 04 tháng 07 năm 2027</p></div><div class="detail"><div class="ico">📍</div><h3>Địa điểm</h3><p id="eventPlace">Tư gia nhà gái<br>Thủy Nguyên, Hải Phòng</p></div></div><a class="btn" id="mapLink" href="https://maps.google.com" target="_blank" rel="noopener">Xem bản đồ</a></section>
-<section class="section reveal" id="rsvp"><div class="section-tag">Be our guest</div><h2>Xác nhận tham dự</h2><p class="sub">Hãy cho chúng mình biết bạn có thể đến chung vui nhé!</p><form class="rsvp" id="rsvpForm"><div class="field"><label>Họ và tên</label><input required name="name" placeholder="Tên của bạn"></div><div class="field"><label>Số điện thoại</label><input name="phone" type="tel" placeholder="Số điện thoại"></div><div class="field"><label>Bạn sẽ tham dự chứ?</label><select name="attend" required><option value="">Chọn câu trả lời</option><option>Có, mình sẽ đến</option><option>Rất tiếc, mình không thể tham dự</option></select></div><div class="field"><label>Số người tham dự</label><select name="guests"><option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option></select></div><div class="field"><label>Lời chúc dành cho cô dâu chú rể</label><textarea name="message" rows="3" placeholder="Gửi lời chúc của bạn..."></textarea></div><button class="btn" type="submit">Gửi lời xác nhận ♡</button><div class="toast" id="toast">Cảm ơn bạn! Xác nhận tham dự đã được ghi nhận.</div></form></section>
+<section class="section reveal" id="rsvp"><div class="section-tag">Be our guest</div><h2>Xác nhận tham dự</h2><p class="sub">Hãy cho chúng mình biết bạn có thể đến chung vui nhé!</p><form class="rsvp" id="rsvpForm"><div class="field"><label>Họ và tên</label><input required name="name" placeholder="Tên của bạn"></div><div class="field"><label>Số điện thoại</label><input name="phone" type="tel" placeholder="Số điện thoại"></div><div class="field"><label for="rsvpAttend">Bạn sẽ tham dự chứ?</label><select name="attend" id="rsvpAttend" required><option value="">Chọn câu trả lời</option><option value="Có, mình sẽ đến">Có, mình sẽ đến</option><option value="Rất tiếc, mình không thể tham dự">Rất tiếc, mình không thể tham dự</option></select></div><div class="field" id="guestsField"><label for="rsvpGuests">Số người tham dự</label><select name="guests" id="rsvpGuests"><option value="0 người">0 người</option><option value="1 người" selected>1 người</option><option value="2 người">2 người</option><option value="3 người">3 người</option><option value="4 người">4 người</option></select></div><div class="field"><label>Lời chúc dành cho cô dâu chú rể</label><textarea name="message" rows="3" placeholder="Gửi lời chúc của bạn..."></textarea></div><button class="btn" type="submit">Gửi lời xác nhận ♡</button><div class="toast" id="toast">Cảm ơn bạn! Xác nhận tham dự đã được ghi nhận.</div></form></section>
 
 <section class="section reveal gift-section" id="gift">
   <div class="section-tag">A little gift</div>
@@ -1374,7 +1422,7 @@ body.gift-modal-open {
   </section>
 </div>
 
-</main><div class="wish-stream" id="wishStream" aria-live="polite"></div><button class="wish-toggle" id="wishToggle" type="button" aria-controls="wishStream" aria-expanded="true">♡ <span>Ẩn lời chúc</span></button><button class="music" id="musicBtn" title="Bật/tắt nhạc">♫</button><div class="lightbox" id="lightbox"><button id="closeLightbox">×</button><img id="lightboxImg" alt="Ảnh phóng to"></div>
+</main><div class="wish-stream" id="wishStream" aria-live="polite"></div><button class="wish-toggle" id="wishToggle" type="button" aria-controls="wishStream" aria-expanded="true">♡ <span>Ẩn lời chúc</span></button><button class="music" id="musicBtn" title="Bật/tắt nhạc">♫</button><button class="auto-scroll-btn" id="autoScrollBtn" type="button" aria-pressed="false" title="Tự cuộn thiệp xuống dưới" aria-label="Tự cuộn thiệp xuống dưới"><span class="auto-scroll-glyph" style="display:inline-flex;align-items:center;justify-content:center;line-height:1;transform:translateX(1px);">▶</span></button><div class="lightbox" id="lightbox"><button id="closeLightbox">×</button><img id="lightboxImg" alt="Ảnh phóng to"></div>
 
 <script>
 // ===== CẤU HÌNH SUPABASE =====
@@ -1492,6 +1540,7 @@ $('commentForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const form=e.currentTarget,button=form.querySelector('button[type="submit"]');
  const data=Object.fromEntries(new FormData(form));
+ if (!data.guests && rsvpGuestsEl) data.guests = rsvpGuestsEl.value;
  const name=(invitationName||data.name||'').trim(),message=(data.message||'').trim();
  if(!name||!message)return;
  button.disabled=true;button.textContent='Đang gửi lời chúc…';
@@ -1620,6 +1669,40 @@ function startWishStream(){
  setVisible(true);
 }
 startWishStream();
+
+
+// Tự động xử lý ô "Số người tham dự" theo lựa chọn tham dự
+const rsvpAttendEl = document.querySelector('#rsvpForm select[name="attend"]');
+const rsvpGuestsEl = document.querySelector('#rsvpForm select[name="guests"]');
+const guestsFieldEl = $('guestsField');
+
+function syncGuestsByAttendance() {
+ if (!rsvpAttendEl || !rsvpGuestsEl) return;
+ const val = rsvpAttendEl.value || '';
+ const isDeclined = val.toLowerCase().includes('không thể') || val.toLowerCase().includes('không tham dự');
+ const isAttending = val.toLowerCase().startsWith('có');
+
+ if (isDeclined) {
+  rsvpGuestsEl.value = '0 người';
+  rsvpGuestsEl.disabled = true;
+  guestsFieldEl?.classList.add('field-disabled');
+ } else if (isAttending) {
+  rsvpGuestsEl.disabled = false;
+  guestsFieldEl?.classList.remove('field-disabled');
+  if (!rsvpGuestsEl.value || rsvpGuestsEl.value === '0 người') {
+   rsvpGuestsEl.value = '1 người';
+  }
+ } else {
+  rsvpGuestsEl.disabled = false;
+  guestsFieldEl?.classList.remove('field-disabled');
+  if (rsvpGuestsEl.value === '0 người') {
+   rsvpGuestsEl.value = '1 người';
+  }
+ }
+}
+
+rsvpAttendEl?.addEventListener('change', syncGuestsByAttendance);
+syncGuestsByAttendance();
 
 $('rsvpForm').addEventListener('submit',async e=>{
  e.preventDefault();
@@ -1773,5 +1856,128 @@ document.addEventListener('visibilitychange', () => {
   }
  });
 })();
+</script>
+<script>
+
+// ===== NÚT PLAY TỰ CUỘN THIỆP CHẬM XUỐNG DƯỚI =====
+(() => {
+ const scrollBtn = $('autoScrollBtn');
+ if (!scrollBtn) return;
+
+ const SCROLL_SPEED_PX_PER_SEC = 78; // Tốc độ cuộn nhanh và mượt (px/giây)
+ let isAutoScrolling = false;
+ let lastFrameTime = 0;
+ let rafId = 0;
+ let fractionalScroll = 0;
+
+ function updateScrollButtonUI() {
+  const glyph = scrollBtn.querySelector('.auto-scroll-glyph') || scrollBtn;
+  glyph.textContent = isAutoScrolling ? '❚❚' : '▶';
+  if (glyph.style) {
+   glyph.style.transform = isAutoScrolling ? 'translateX(0)' : 'translateX(1px)';
+  }
+  scrollBtn.classList.toggle('is-scrolling', isAutoScrolling);
+  scrollBtn.setAttribute('aria-pressed', String(isAutoScrolling));
+  scrollBtn.title = isAutoScrolling ? 'Tạm dừng tự cuộn thiệp' : 'Tự cuộn thiệp xuống dưới';
+  scrollBtn.setAttribute('aria-label', scrollBtn.title);
+ }
+
+ function stopAutoScroll() {
+  isAutoScrolling = false;
+  lastFrameTime = 0;
+  fractionalScroll = 0;
+  if (rafId) {
+   cancelAnimationFrame(rafId);
+   rafId = 0;
+  }
+  updateScrollButtonUI();
+ }
+
+ function getMaxScrollY() {
+  const docEl = document.documentElement;
+  return Math.max(0, (docEl.scrollHeight || document.body.scrollHeight) - window.innerHeight);
+ }
+
+ function stepAutoScroll(now) {
+  if (!isAutoScrolling) return;
+  if (!lastFrameTime) lastFrameTime = now;
+
+  const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
+  lastFrameTime = now;
+
+  const maxY = getMaxScrollY();
+  const currentY = window.scrollY || window.pageYOffset || 0;
+
+  if (currentY >= maxY - 1) {
+   window.scrollTo(0, maxY);
+   stopAutoScroll();
+   return;
+  }
+
+  fractionalScroll += SCROLL_SPEED_PX_PER_SEC * dt;
+  const stepPx = Math.floor(fractionalScroll);
+  if (stepPx >= 1) {
+   fractionalScroll -= stepPx;
+   const nextY = Math.min(maxY, currentY + stepPx);
+   window.scrollTo(0, nextY);
+   if (nextY >= maxY - 1) {
+    stopAutoScroll();
+    return;
+   }
+  }
+
+  rafId = requestAnimationFrame(stepAutoScroll);
+ }
+
+ function startAutoScroll() {
+  const maxY = getMaxScrollY();
+  const currentY = window.scrollY || window.pageYOffset || 0;
+  // Nếu đã ở cuối trang thì cuộn về đầu rồi mới chạy tiếp
+  if (currentY >= maxY - 2) {
+   window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  isAutoScrolling = true;
+  lastFrameTime = 0;
+  fractionalScroll = 0;
+  updateScrollButtonUI();
+  if (rafId) cancelAnimationFrame(rafId);
+  rafId = requestAnimationFrame(stepAutoScroll);
+ }
+
+ scrollBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (isAutoScrolling) {
+   stopAutoScroll();
+  } else {
+   startAutoScroll();
+  }
+ });
+
+ // Nếu người dùng chủ động kéo chuột / chạm vuốt / lăn bánh xe thì dừng tự cuộn để tránh giật
+ const cancelOnManualInput = (e) => {
+  if (!isAutoScrolling) return;
+  if (e.target === scrollBtn || scrollBtn.contains(e.target)) return;
+  stopAutoScroll();
+ };
+
+ window.addEventListener('wheel', cancelOnManualInput, { passive: true });
+ window.addEventListener('touchstart', cancelOnManualInput, { passive: true });
+ document.addEventListener('keydown', (e) => {
+  if (!isAutoScrolling) return;
+  if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', 'Home', 'End'].includes(e.code)) {
+   stopAutoScroll();
+  }
+ });
+
+ updateScrollButtonUI();
+
+ // Tự động chạy cuộn ngay khi mở trang (chờ layout render xong rồi mới bắt đầu)
+ window.addEventListener('load', () => {
+  setTimeout(() => {
+   if (!isAutoScrolling) startAutoScroll();
+  }, 450);
+ }, { once: true });
+})();
+
 </script>
 </body></html>
