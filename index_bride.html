@@ -1501,7 +1501,14 @@ function setGuestName(name){
  invitationName=name||'';
  ['#rsvpForm input[name="name"]','#commentForm input[name="name"]'].forEach(selector=>{
   const input=document.querySelector(selector);
-  if(input&&invitationName){input.value=invitationName;input.readOnly=true;input.classList.add('guest-prefilled');}
+  if(input){
+   input.readOnly=false;
+   input.disabled=false;
+   input.classList.remove('guest-prefilled');
+   if(invitationName && !input.value){
+    input.value=invitationName;
+   }
+  }
  });
 }
 
@@ -1542,7 +1549,7 @@ $('commentForm').addEventListener('submit',async e=>{
  const form=e.currentTarget,button=form.querySelector('button[type="submit"]');
  const data=Object.fromEntries(new FormData(form));
  if (!data.guests && rsvpGuestsEl) data.guests = rsvpGuestsEl.value;
- const name=(invitationName||data.name||'').trim(),message=(data.message||'').trim();
+ const name=((data.name||'') || invitationName || '').trim(), message=(data.message||'').trim();
  if(!name||!message)return;
  button.disabled=true;button.textContent='Đang gửi lời chúc…';
  const {error}=await sb.from('comments').insert([{side:SIDE,name,message,invitation_token:invitationToken||null}]);
@@ -1709,7 +1716,7 @@ $('rsvpForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const form=e.currentTarget,button=form.querySelector('button[type="submit"]');
  const data=Object.fromEntries(new FormData(form));
- const guestName=(invitationName||data.name||'').trim();
+ const guestName=((data.name||'') || invitationName || '').trim();
  const wishText=(data.message||'').trim();
  const payload={
   name:guestName,
