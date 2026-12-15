@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản trị Thiệp Cưới | Văn An & Khổng Thư</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root { --wine: #79283f; --rose: #c87898; --bg: #fdf8f7; }
+    body { background: var(--bg); font-family: system-ui, -apple-system, sans-serif; color: #333; }
+    .navbar-wine { background: var(--wine); color: #fff; }
+    .btn-wine { background: var(--wine); color: #fff; border: none; }
+    .btn-wine:hover { background: #5e1d30; color: #fff; }
+    .card { border: 1px solid #f0dede; border-radius: 14px; box-shadow: 0 4px 16px rgba(121, 40, 63, 0.05); }
+    .stat-num { font-size: 28px; font-weight: 700; color: var(--wine); }
+    .nav-tabs .nav-link { color: #666; font-weight: 500; }
+    .nav-tabs .nav-link.active { color: var(--wine); font-weight: 700; border-bottom: 3px solid var(--wine); }
+  </style>
+</head>
+<body>
+
+<!-- MÀN HÌNH ĐĂNG NHẬP -->
+<div id="loginView" class="container py-5" style="max-width: 420px;">
+  <div class="card p-4 mt-5">
+    <h4 class="text-center mb-1" style="color: var(--wine);">Quản Trị Thiệp Cưới</h4>
+    <p class="text-center text-muted small mb-4">Đăng nhập bằng tài khoản Supabase Admin</p>
+    <form id="loginForm">
+      <div class="mb-3">
+        <label class="form-label small fw-semibold">Email</label>
+        <input type="email" id="loginEmail" class="form-control" required placeholder="admin@domain.com">
+      </div>
+      <div class="mb-3">
+        <label class="form-label small fw-semibold">Mật khẩu</label>
+        <input type="password" id="loginPassword" class="form-control" required placeholder="••••••••">
+      </div>
+      <button type="submit" class="btn btn-wine w-100 py-2">Đăng nhập</button>
+    </form>
+  </div>
+</div>
+
+<!-- MÀN HÌNH DASHBOARD -->
+<div id="adminView" class="d-none">
+  <nav class="navbar navbar-wine px-3 py-2 mb-4">
+    <div class="container">
+      <span class="navbar-brand text-white fw-bold mb-0 h5">💍 Admin · Văn An & Khổng Thư</span>
+      <div class="d-flex gap-2">
+        <a href="index.html" target="_blank" class="btn btn-sm btn-outline-light">Xem thiệp</a>
+        <button id="logoutBtn" class="btn btn-sm btn-light text-danger fw-semibold">Đăng xuất</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container pb-5">
+    <!-- Thống kê nhanh -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="card p-3 text-center">
+          <div class="small text-muted">Thiệp đã tạo</div>
+          <div class="stat-num" id="statInvites">0</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card p-3 text-center">
+          <div class="small text-muted">Khách xác nhận đến</div>
+          <div class="stat-num text-success" id="statAttend">0</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card p-3 text-center">
+          <div class="small text-muted">Tổng số người dự kiến</div>
+          <div class="stat-num" id="statGuests">0</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card p-3 text-center">
+          <div class="small text-muted">Lời chúc</div>
+          <div class="stat-num" id="statComments">0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs chức năng -->
+    <ul class="nav nav-tabs mb-4" id="adminTabs" role="tablist">
+      <li class="nav-item">
+        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-invites" type="button">1. Tạo & Quản lý Thiệp mời</button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-comments" type="button">2. Quản lý Lời chúc</button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-rsvps" type="button">3. Danh sách Tham dự (RSVP)</button>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+      <!-- TAB 1: THIỆP MỜI -->
+      <div class="tab-pane fade show active" id="tab-invites">
+        <div class="card p-3 mb-4">
+          <h6 class="fw-bold mb-3" style="color: var(--wine);">Tạo link thiệp mời cá nhân hóa</h6>
+          <form id="inviteForm" class="row g-2">
+            <div class="col-md-4">
+              <input type="text" id="guestName" class="form-control" required placeholder="Tên khách mời (VD: Anh Minh & Gia đình)">
+            </div>
+            <div class="col-md-3">
+              <input type="text" id="guestToken" class="form-control" placeholder="Mã link (để trống tự tạo)">
+            </div>
+            <div class="col-md-3">
+              <input type="text" id="guestNote" class="form-control" placeholder="Ghi chú (VD: Bạn đại học, Đồng nghiệp)">
+            </div>
+            <div class="col-md-2">
+              <button type="submit" class="btn btn-wine w-100">+ Tạo thiệp</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card p-3">
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Tên khách mời</th>
+                  <th>Ghi chú</th>
+                  <th>Link gửi khách</th>
+                  <th class="text-end">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="inviteTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: LỜI CHÚC -->
+      <div class="tab-pane fade" id="tab-comments">
+        <div class="card p-3">
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Người gửi</th>
+                  <th>Nội dung lời chúc</th>
+                  <th>Ngày gửi</th>
+                  <th>Trạng thái</th>
+                  <th class="text-end">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="commentTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: RSVP -->
+      <div class="tab-pane fade" id="tab-rsvps">
+        <div class="card p-3">
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Họ tên</th>
+                  <th>SĐT</th>
+                  <th>Tham dự</th>
+                  <th>Số lượng</th>
+                  <th>Lời nhắn</th>
+                  <th class="text-end">Xóa</th>
+                </tr>
+              </thead>
+              <tbody id="rsvpTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const SUPABASE_URL = 'https://hntrxixrhmtdjojutsem.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_0pYVYGqQquVGIroLRD2EDQ_c4DnuiWK';
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+
+  function slugify(str) {
+    return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+      .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') + '-' + Math.floor(100 + Math.random() * 900);
+  }
+
+  async function checkAuth() {
+    const { data: { session } } = await sb.auth.getSession();
+    if (session) {
+      $('loginView').classList.add('d-none');
+      $('adminView').classList.remove('d-none');
+      loadAllData();
+    } else {
+      $('loginView').classList.remove('d-none');
+      $('adminView').classList.add('d-none');
+    }
+  }
+
+  $('loginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const { error } = await sb.auth.signInWithPassword({
+      email: $('loginEmail').value.trim(),
+      password: $('loginPassword').value
+    });
+    if (error) return alert('Sai email hoặc mật khẩu: ' + error.message);
+    checkAuth();
+  });
+
+  $('logoutBtn').addEventListener('click', async () => {
+    await sb.auth.signOut();
+    checkAuth();
+  });
+
+  async function loadAllData() {
+    await Promise.all([loadInvites(), loadComments(), loadRsvps()]);
+  }
+
+  async function loadInvites() {
+    const { data } = await sb.from('invitations').select('*').order('created_at', { ascending: false });
+    const list = data || [];
+    $('statInvites').textContent = list.length;
+
+    const baseUrl = window.location.href.replace(/admin\.html.*$/, 'index.html');
+    $('inviteTableBody').innerHTML = list.map(item => {
+      const fullUrl = `${baseUrl}?to=${encodeURIComponent(item.token)}`;
+      return `
+        <tr>
+          <td class="fw-semibold">${esc(item.name)}</td>
+          <td class="text-muted small">${esc(item.note || '—')}</td>
+          <td><code class="small">${esc(item.token)}</code></td>
+          <td class="text-end">
+            <button class="btn btn-sm btn-outline-primary me-1" onclick="copyLink('${esc(fullUrl)}', this)">Copy Link</button>
+            <button class="btn btn-sm btn-outline-danger" onclick="deleteRow('invitations', '${item.id}', loadInvites)">Xóa</button>
+          </td>
+        </tr>
+      `;
+    }).join('') || '<tr><td colspan="4" class="text-center text-muted py-3">Chưa có thiệp mời nào</td></tr>';
+  }
+
+  window.copyLink = (url, btn) => {
+    navigator.clipboard.writeText(url);
+    const old = btn.textContent;
+    btn.textContent = 'Đã copy!';
+    setTimeout(() => btn.textContent = old, 1500);
+  };
+
+  $('inviteForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = $('guestName').value.trim();
+    const token = $('guestToken').value.trim() || slugify(name);
+    const note = $('guestNote').value.trim();
+
+    const { error } = await sb.from('invitations').insert([{ name, token, note }]);
+    if (error) return alert('Lỗi tạo thiệp (có thể trùng mã token): ' + error.message);
+
+    e.target.reset();
+    loadInvites();
+  });
+
+  async function loadComments() {
+    const { data } = await sb.from('comments').select('*').order('created_at', { ascending: false });
+    const list = data || [];
+    $('statComments').textContent = list.length;
+
+    $('commentTableBody').innerHTML = list.map(c => `
+      <tr>
+        <td class="fw-semibold">${esc(c.name)}</td>
+        <td style="max-width: 340px; white-space: pre-wrap;">${esc(c.message)}</td>
+        <td class="small text-muted">${new Date(c.created_at).toLocaleString('vi-VN')}</td>
+        <td>
+          <span class="badge ${c.is_visible ? 'bg-success' : 'bg-secondary'}">
+            ${c.is_visible ? 'Đang hiện' : 'Đang ẩn'}
+          </span>
+        </td>
+        <td class="text-end">
+          <button class="btn btn-sm btn-outline-warning me-1" onclick="toggleComment('${c.id}', ${!c.is_visible})">
+            ${c.is_visible ? 'Ẩn' : 'Hiện'}
+          </button>
+          <button class="btn btn-sm btn-outline-danger" onclick="deleteRow('comments', '${c.id}', loadComments)">Xóa</button>
+        </td>
+      </tr>
+    `).join('') || '<tr><td colspan="5" class="text-center text-muted py-3">Chưa có lời chúc nào</td></tr>';
+  }
+
+  window.toggleComment = async (id, nextState) => {
+    await sb.from('comments').update({ is_visible: nextState }).eq('id', id);
+    loadComments();
+  };
+
+  async function loadRsvps() {
+    const { data } = await sb.from('rsvps').select('*').order('created_at', { ascending: false });
+    const list = data || [];
+
+    const attending = list.filter(r => r.attend && r.attend.startsWith('Có'));
+    const totalGuests = attending.reduce((sum, r) => sum + (parseInt(r.guests) || 1), 0);
+
+    $('statAttend').textContent = attending.length;
+    $('statGuests').textContent = totalGuests;
+
+    $('rsvpTableBody').innerHTML = list.map(r => `
+      <tr>
+        <td class="fw-semibold">${esc(r.name)}</td>
+        <td>${esc(r.phone || '—')}</td>
+        <td>
+          <span class="badge ${r.attend?.startsWith('Có') ? 'bg-success' : 'bg-danger'}">
+            ${esc(r.attend)}
+          </span>
+        </td>
+        <td>${esc(r.guests || '—')}</td>
+        <td class="small">${esc(r.message || '—')}</td>
+        <td class="text-end">
+          <button class="btn btn-sm btn-outline-danger" onclick="deleteRow('rsvps', '${r.id}', loadRsvps)">Xóa</button>
+        </td>
+      </tr>
+    `).join('') || '<tr><td colspan="6" class="text-center text-muted py-3">Chưa có phản hồi nào</td></tr>';
+  }
+
+  window.deleteRow = async (table, id, reloadFn) => {
+    if (!confirm('Bạn chắc chắn muốn xóa mục này?')) return;
+    await sb.from(table).delete().eq('id', id);
+    reloadFn();
+  };
+
+  checkAuth();
+</script>
+</body>
+</html>

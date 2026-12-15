@@ -5,6 +5,7 @@
 <meta name="theme-color" content="#7b263d"><title>Thiệp cưới | Văn An & Khổng Thư</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--wine:#79283f;--rose:#d77b8e;--pink:#f5dce1;--cream:#fffaf5;--ink:#49343a;--gold:#b68a59}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7f0ec;color:var(--ink);font-family:'Be Vietnam Pro',sans-serif;font-size:14px}button,input,textarea,select{font:inherit}.page{width:min(100%,760px);margin:auto;background:var(--cream);overflow:hidden;box-shadow:0 0 50px #5c26301a}.hero{min-height:760px;position:relative;display:grid;place-items:center;text-align:center;padding:45px 22px;background:linear-gradient(#fff9f2b8,#fff9f2dc),url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1400') center/cover}.hero:before,.hero:after{content:'✿';position:absolute;color:#dba9a8;font-size:90px;opacity:.45}.hero:before{top:28px;left:25px}.hero:after{bottom:25px;right:25px}.hero-inner{position:relative;z-index:1;max-width:560px}.eyebrow{letter-spacing:5px;text-transform:uppercase;color:var(--wine);font-size:11px}.script{font-family:'Great Vibes',cursive;color:var(--wine);font-size:clamp(55px,10vw,92px);line-height:1.1;margin:20px 0}.hero p{letter-spacing:2px;line-height:2}.hero-date{font-family:'Playfair Display',serif;font-size:22px;color:var(--wine);margin:25px 0}.ornament{color:var(--gold);letter-spacing:8px;margin:18px}.btn{border:0;border-radius:30px;background:var(--wine);color:white;padding:13px 25px;cursor:pointer;transition:.25s;box-shadow:0 8px 22px #79283f30}.btn:hover{transform:translateY(-3px);background:#9b3b55}.section{padding:75px 28px;text-align:center;position:relative}.section:nth-child(even){background:#fff4f1}.section-tag{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}h2{font:500 clamp(30px,6vw,44px) 'Playfair Display',serif;color:var(--wine);margin:12px 0 25px}.sub{max-width:510px;margin:0 auto;line-height:2;color:#806d70}.route{max-width:520px;margin:30px auto 0;padding:22px;border:1px solid #ead5d0;border-radius:18px;background:#fffdfb}.route-line{display:flex;align-items:center;gap:10px;justify-content:space-between}.route-stop{flex:1;padding:15px 8px;background:#fff4f1;border-radius:12px}.route-stop strong{display:block;color:var(--wine);font-family:'Playfair Display';font-size:18px}.route-arrow{color:var(--gold);font-size:24px}.calendar{max-width:410px;margin:30px auto 0;padding:24px;background:white;border-radius:18px;box-shadow:0 12px 35px #7b263d12}.month{background:var(--wine);color:white;padding:12px;border-radius:10px;font:20px 'Playfair Display';margin-bottom:15px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.days span{padding:9px 2px}.days .dow{font-size:10px;color:#a47c7f}.days .chosen{background:var(--rose);color:white;border-radius:50%;font-weight:600}.date-big{font:52px 'Playfair Display';color:var(--wine);margin:8px}.countdown{display:flex;justify-content:center;gap:12px;margin:25px auto}.timebox{background:white;border:1px solid #efd9d8;border-radius:12px;padding:12px 15px;min-width:68px}.timebox b{display:block;font:26px 'Playfair Display';color:var(--wine)}.timebox small{font-size:10px;color:#997e80}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:570px;margin:30px auto}.gallery img{width:100%;height:260px;object-fit:cover;border-radius:12px;transition:transform .5s,filter .5s;cursor:pointer}.gallery img:nth-child(2),.gallery img:nth-child(3){transform:translateY(22px)}.gallery img:hover{transform:scale(1.035);filter:saturate(1.1)}.feature-photo{width:min(100%,520px);height:520px;object-fit:cover;border-radius:180px 180px 14px 14px;margin:25px auto;display:block;box-shadow:0 18px 40px #79283f22}.details{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:540px;margin:28px auto}.detail{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,247,247,.88));border:1px solid rgba(225,193,187,.62);padding:27px 18px 25px;border-radius:22px;box-shadow:0 14px 36px rgba(121,40,63,.075),inset 0 1px 0 #fff;transition:transform .35s ease,box-shadow .35s ease}.detail:before{content:'';position:absolute;z-index:-1;width:130px;height:130px;right:-48px;top:-55px;border-radius:50%;background:radial-gradient(circle,rgba(235,190,199,.25),transparent 70%)}.detail:hover{transform:translateY(-4px);box-shadow:0 20px 42px rgba(121,40,63,.12)}.detail .ico{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 13px;border-radius:50%;font-size:23px;background:linear-gradient(145deg,#fff,#f9e8e9);border:1px solid #efd9d9;box-shadow:0 6px 16px rgba(121,40,63,.08)}.detail h3{font:21px 'Playfair Display';color:var(--wine);margin:0 0 12px}.detail p{line-height:1.95;color:#806d70;margin:0;font-size:14px}.detail p strong{color:#74394d;font-weight:600}.rsvp{max-width:470px;margin:28px auto 0;background:white;padding:28px;border-radius:18px;box-shadow:0 12px 35px #7b263d12;text-align:left}.field{margin:13px 0}.field label{display:block;margin-bottom:7px;color:var(--wine);font-size:12px}.field input,.field select,.field textarea{width:100%;padding:13px;border:1px solid #ead8d6;border-radius:9px;background:#fffdfc;outline:none}.field input:focus,.field textarea:focus{border-color:var(--rose)}.rsvp .btn{width:100%;margin-top:10px}.footer{background:var(--wine);color:#fff0ed;padding:55px 20px;text-align:center}.footer .script{color:#fff;font-size:58px}.music{position:fixed;right:18px;top:max(18px,env(safe-area-inset-top));bottom:auto;width:48px;height:48px;border:0;border-radius:50%;background:var(--wine);color:white;font-size:20px;z-index:10;box-shadow:0 5px 20px #0002;cursor:pointer}.petal{position:fixed;top:-30px;z-index:5;pointer-events:none;color:#d98d9e;animation:fall linear forwards;opacity:.8}@keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:0}}.reveal{opacity:0;transform:translateY(35px);transition:opacity .9s,transform .9s}.reveal.show{opacity:1;transform:none}.lightbox{position:fixed;inset:0;background:#1c1012e8;z-index:20;display:none;place-items:center;padding:20px}.lightbox img{max-width:95vw;max-height:88vh;border-radius:12px}.lightbox.open{display:grid}.lightbox button{position:absolute;top:18px;right:22px;background:none;border:0;color:white;font-size:35px;cursor:pointer}.toast{display:none;text-align:center;color:#28734c;margin-top:12px;font-size:13px}
 .comment-wall{max-width:560px;margin:30px auto 0;text-align:left}.comment-form{background:#fff;padding:24px;border:1px solid #f0ddda;border-radius:18px;box-shadow:0 12px 35px #7b263d12}.comment-form .btn{width:100%;margin-top:8px}.comment-list{display:grid;gap:12px;margin-top:22px}.comment-item{background:#fffaf8;border:1px solid #f0ddda;border-radius:14px;padding:17px 19px;animation:commentIn .45s ease both}.comment-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:8px}.comment-name{font-weight:600;color:var(--wine)}.comment-date{font-size:10px;color:#a58c8d}.comment-message{line-height:1.8;color:#705b60;white-space:pre-wrap;overflow-wrap:anywhere}.comment-form .btn:disabled{opacity:.7;cursor:wait;transform:none}.wish-bubble{overflow:hidden}.comment-empty{text-align:center;padding:22px;color:#a58c8d;background:#fff;border:1px dashed #e8cfce;border-radius:14px}.comment-count{color:#9b777b;font-size:12px;margin:12px 0}@keyframes commentIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -291,7 +292,6 @@
 </style><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
 <style id="responsive-polish">
-/* Giữ nguyên phong cách thiệp, chỉ tinh chỉnh khả năng hiển thị trên PC/tablet/điện thoại */
 html, body { width:100%; min-height:100%; }
 body { overflow-x:hidden; -webkit-text-size-adjust:100%; }
 img { max-width:100%; }
@@ -303,7 +303,6 @@ img { max-width:100%; }
 .btn, button { -webkit-tap-highlight-color:transparent; }
 .field input, .field select, .field textarea { min-width:0; }
 
-/* Màn hình PC/laptop: giữ bố cục thiệp ở giữa, tăng khoảng thở hợp lý */
 @media (min-width: 761px) {
   body { padding:24px 0; }
   .page {
@@ -317,7 +316,6 @@ img { max-width:100%; }
   .details { width:100%; }
 }
 
-/* Tablet và điện thoại */
 @media (max-width: 760px) {
   body { padding:0; }
   .page { width:100%; border-radius:0; }
@@ -341,7 +339,6 @@ img { max-width:100%; }
   .wish-toggle { z-index:41; }
 }
 
-/* Điện thoại nhỏ: tránh chữ, nút và các ô bị chật hoặc tràn ngang */
 @media (max-width: 420px) {
   .hero { min-height: min(680px, 100svh); padding-inline:15px; }
   .eyebrow { letter-spacing:2.5px; }
@@ -367,13 +364,11 @@ img { max-width:100%; }
   .wish-toggle { left:10px; bottom:10px; }
 }
 
-/* Màn hình rất thấp hoặc ngang: không để các nút nổi che nội dung */
 @media (max-height: 520px) and (orientation:landscape) {
   .hero { min-height:520px; }
   .wish-stream { height:42vh; }
 }
 
-/* Tôn trọng cài đặt giảm chuyển động của thiết bị */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior:auto !important;
@@ -386,7 +381,6 @@ img { max-width:100%; }
 
 
 <style>
-/* ===== Gift section: phong cách phong bì như mẫu ===== */
 .gift-section{
   background:linear-gradient(180deg,#fffaf7 0%,#fff1ef 100%);
   overflow:hidden;
@@ -432,7 +426,6 @@ img { max-width:100%; }
   color:#a56b76;background:#fff9f7;font-size:12px;
 }
 @media(max-width:520px){
-  /* Thu gọn phần lời chúc nổi để không che nội dung trên màn hình nhỏ */
   .wish-stream{
     left:8px!important;bottom:62px!important;
     width:min(220px,calc(100vw - 92px))!important;
@@ -451,7 +444,6 @@ img { max-width:100%; }
     padding:7px 10px!important;font-size:9px!important;
   }
 
-  /* Thu nhỏ riêng khu vực nhập và đọc lời chúc trên điện thoại */
   #comments.section{padding:36px 13px!important}
   #comments .section-tag{font-size:9px;letter-spacing:3px}
   #comments h2{font-size:25px!important;margin:8px 0 12px!important}
@@ -493,7 +485,6 @@ img { max-width:100%; }
 
 
 <style>
-/* Popup thông tin nhận quà */
 .gift-open-button{cursor:pointer;font-family:inherit}
 .gift-open-button:hover{background:#fff0ed;transform:translateY(-1px)}
 .gift-modal{position:fixed;inset:0;z-index:10050;display:none;align-items:center;justify-content:center;padding:14px}
@@ -594,7 +585,6 @@ body{background:#f4efeb;color:#282321}
 }
 .hero .btn{display:none!important}
 
-/* Bố cục trắng - đỏ rượu vang giống thiệp mẫu */
 .section{padding:65px 42px;background:#fff}
 .section h2,.journey-heading h2{
   color:#741b29;font-family:'Great Vibes',cursive;
@@ -624,7 +614,6 @@ body{background:#f4efeb;color:#282321}
 .journey-bottom{color:#791e2b;border-top:1px solid #eee;margin-top:18px;padding-top:14px}
 .journey-bottom p{font-family:'Playfair Display',serif;font-weight:700}
 
-/* Ngày cưới: số ngày lớn ở trung tâm, kiểu lịch trong mẫu */
 .calendar{
   position:relative;max-width:520px;margin:25px auto 18px;padding:18px 12px;
   display:grid;grid-template-columns:1fr 90px 1fr;align-items:center;
@@ -758,7 +747,6 @@ img,video,iframe{max-width:100%}
 
 
 <style id="calendar-and-wish-button-fix">
-/* Khung ngày cưới: cân đối lại 3 cột, không để số ngày bị xuống dòng */
 .calendar{
   display:grid!important;
   grid-template-columns:minmax(0,1fr) minmax(112px,auto) minmax(0,1fr)!important;
@@ -810,7 +798,6 @@ img,video,iframe{max-width:100%}
 }
 #calendarDays{display:none!important}
 
-/* Nút ẩn/hiện lời chúc gọn, không chiếm ngang màn hình */
 #wishToggle.wish-toggle{
   width:auto!important;min-width:0!important;max-width:max-content!important;
   height:auto!important;min-height:0!important;
@@ -843,7 +830,6 @@ img,video,iframe{max-width:100%}
 
 
 <style id="pink-wish-submit-button">
-/* Nút gửi lời chúc màu hồng pastel theo ảnh mẫu */
 #comments button[type="submit"],
 #comments .comment-form button,
 #comments .btn,
@@ -888,7 +874,6 @@ img,video,iframe{max-width:100%}
 
 
 <style id="all-buttons-pink-theme">
-/* Đồng bộ toàn bộ nút trên thiệp theo mẫu hồng pastel */
 button,
 input[type="button"],
 input[type="submit"],
@@ -975,7 +960,6 @@ input:disabled,
     padding:10px 17px!important;
   }
 }
-/* Giữ nút tròn nổi như nút nhạc, chỉ đổi màu sang cùng tông */
 #musicBtn,.music-btn,.music-toggle{
   background:linear-gradient(135deg,#c87898,#d991ad)!important;
   color:#fff!important;border:0!important;
@@ -984,7 +968,6 @@ input:disabled,
 
 
 <style id="hero-text-contrast-fix">
-/* Tăng độ tương phản chữ trang bìa để đọc rõ trên ảnh nền */
 .hero .hero-name-stack{
   color:#7f102d!important;
   text-shadow:
@@ -1036,7 +1019,6 @@ input:disabled,
 
 
 <style id="elegant-hero-cleanup">
-/* Làm trang bìa thanh lịch: bỏ viền phát sáng và các mảng nền thô */
 .hero .hero-name-stack{
   background:transparent!important;
   border:0!important;
@@ -1104,7 +1086,6 @@ input:disabled,
 
 
 <style id="comment-list-scroll-frame">
-/* Gom toàn bộ lời chúc vào một khung có thể vuốt/cuộn */
 #comments .comment-list{
   max-height: 460px;
   overflow-y: auto;
@@ -1140,7 +1121,6 @@ input:disabled,
 .guest-prefilled{background:#fff0f3!important;color:#8c465d!important;font-weight:600}
 </style>
 <style id="wedding-toast-style">
-/* Thông báo gửi thành công – phong cách thiệp cưới hồng phấn */
 .toast{
   display:none;
   position:fixed;
@@ -1236,7 +1216,7 @@ input:disabled,
 <section class="section reveal"><div class="section-tag">Save the date</div><h2>Ngày chúng mình chung đôi</h2><p class="sub">Sự hiện diện của bạn là niềm vui và niềm hạnh phúc lớn đối với gia đình chúng mình.</p><div class="calendar"><div class="month" id="calendarMonth">THÁNG 07 · 2027</div><div class="days" id="calendarDays"></div><div class="date-big" id="calendarDate">04</div><div id="calendarWeekday" style="color:var(--wine);letter-spacing:2px">THỨ BẢY</div></div><div class="countdown" id="countdown"><div class="timebox"><b id="dd">00</b><small>NGÀY</small></div><div class="timebox"><b id="hh">00</b><small>GIỜ</small></div><div class="timebox"><b id="mm">00</b><small>PHÚT</small></div><div class="timebox"><b id="ss">00</b><small>GIÂY</small></div></div></section>
 <section class="section reveal" id="story"><div class="section-tag">Our memories</div><h2>Khoảnh khắc yêu thương</h2><p class="sub">Mỗi bức ảnh là một kỷ niệm, mỗi khoảnh khắc là một điều chúng mình muốn lưu giữ mãi.</p><div class="gallery"><img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=900" alt="Ảnh cưới 1"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=900" alt="Ảnh cưới 2"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=900" alt="Ảnh cưới 3"><img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=900" alt="Ảnh cưới 4"></div></section>
 <section class="section reveal" id="invitation"><div class="section-tag">The invitation</div><h2>Lời mời trân trọng</h2><img class="feature-photo" src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=1000" alt="Cô dâu chú rể"><p class="sub">Hai bên gia đình trân trọng kính mời quý khách đến chung vui và chứng kiến khoảnh khắc hạnh phúc trong ngày trọng đại của chúng mình.</p><div class="details"><div class="detail"><div class="ico">🕊️</div><h3>Thời gian</h3><p id="eventTime">10:30 · Thứ Bảy<br>Ngày 04 tháng 07 năm 2027</p></div><div class="detail"><div class="ico">📍</div><h3>Địa điểm</h3><p id="eventPlace">Tư gia nhà gái<br>Thủy Nguyên, Hải Phòng</p></div></div><a class="btn" id="mapLink" href="https://maps.google.com" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Xem bản đồ</a></section>
-<section class="section reveal" id="rsvp"><div class="section-tag">Be our guest</div><h2>Xác nhận tham dự</h2><p class="sub">Hãy cho chúng mình biết bạn có thể đến chung vui nhé!</p><form class="rsvp" id="rsvpForm"><div class="field"><label>Họ và tên</label><input required name="name" placeholder="Tên của bạn"></div><div class="field"><label>Số điện thoại</label><input name="phone" type="tel" placeholder="Số điện thoại"></div><div class="field"><label>Bạn sẽ tham dự chứ?</label><select name="attend" required><option value="">Chọn câu trả lời</option><option>Có, mình sẽ đến</option><option>Rất tiếc, mình không thể tham dự</option></select></div><div class="field"><label>Số người tham dự</label><select name="guests"><option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option></select></div><div class="field"><label>Lời chúc dành cho cô dâu chú rể</label><textarea name="message" rows="3" placeholder="Gửi lời chúc của bạn..."></textarea></div><button class="btn" type="submit">Gửi lời xác nhận ♡</button><div class="toast" id="toast">Cảm ơn bạn! Thông tin đã được ghi nhận trên trình duyệt.</div></form></section>
+<section class="section reveal" id="rsvp"><div class="section-tag">Be our guest</div><h2>Xác nhận tham dự</h2><p class="sub">Hãy cho chúng mình biết bạn có thể đến chung vui nhé!</p><form class="rsvp" id="rsvpForm"><div class="field"><label>Họ và tên</label><input required name="name" placeholder="Tên của bạn"></div><div class="field"><label>Số điện thoại</label><input name="phone" type="tel" placeholder="Số điện thoại"></div><div class="field"><label>Bạn sẽ tham dự chứ?</label><select name="attend" required><option value="">Chọn câu trả lời</option><option>Có, mình sẽ đến</option><option>Rất tiếc, mình không thể tham dự</option></select></div><div class="field"><label>Số người tham dự</label><select name="guests"><option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option></select></div><div class="field"><label>Lời chúc dành cho cô dâu chú rể</label><textarea name="message" rows="3" placeholder="Gửi lời chúc của bạn..."></textarea></div><button class="btn" type="submit">Gửi lời xác nhận ♡</button><div class="toast" id="toast">Cảm ơn bạn! Xác nhận tham dự đã được ghi nhận.</div></form></section>
 
 
 <section class="section reveal gift-section" id="gift">
@@ -1255,7 +1235,7 @@ input:disabled,
 </section>
 
 <section class="section reveal" id="comments"><div class="section-tag">Guestbook</div><h2>Lời chúc từ bạn bè</h2><p class="sub">Một lời chúc nhỏ của bạn sẽ trở thành kỷ niệm thật đẹp trong ngày vui của chúng mình.</p><div class="comment-wall"><form class="comment-form" id="commentForm"><div class="field"><label>Tên của bạn</label><input name="name" required maxlength="60" placeholder="Nhập tên của bạn"></div><div class="field"><label>Lời chúc</label><textarea name="message" required maxlength="500" rows="4" placeholder="Chúc hai bạn trăm năm hạnh phúc..."></textarea></div><button class="btn" type="submit">Gửi lời chúc ♡</button><div class="toast" id="commentToast">Cảm ơn bạn đã gửi lời chúc!</div></form><div class="comment-count" id="commentCount">0 lời chúc</div><div class="comment-list" id="commentList"></div></div></section>
-<footer class="footer"><div class="ornament">✧ ❀ ✧</div><div class="script" id="footerNames">Minh & Trang</div><p>THANK YOU FOR BEING PART OF OUR DAY</p><small>With love · 2027</small></footer>
+<footer class="footer"><div class="ornament">✧ ❀ ✧</div><div class="script" id="footerNames">Văn An & Khổng Thư</div><p>THANK YOU FOR BEING PART OF OUR DAY</p><small>With love · 2027</small></footer>
 
 <div class="gift-modal" id="giftModal" aria-hidden="true">
   <div class="gift-modal-backdrop" data-close-gift></div>
@@ -1284,6 +1264,11 @@ input:disabled,
 
 </main><div class="wish-stream" id="wishStream" aria-live="polite"></div><button class="wish-toggle" id="wishToggle" type="button" aria-controls="wishStream" aria-expanded="true">♡ <span>Ẩn lời chúc</span></button><button class="music" id="musicBtn" title="Bật nhạc">♫</button><div class="lightbox" id="lightbox"><button id="closeLightbox">×</button><img id="lightboxImg" alt="Ảnh phóng to"></div>
 <script>
+// ===== CẤU HÌNH SUPABASE =====
+const SUPABASE_URL = 'https://hntrxixrhmtdjojutsem.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_0pYVYGqQquVGIroLRD2EDQ_c4DnuiWK';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
 // ===== CHỈNH THÔNG TIN ĐÁM CƯỚI TẠI ĐÂY =====
 const CONFIG={groom:'Văn An',bride:'Khổng Thư',date:'2027-03-12',time:'00:00',endDate:'2027-03-13',place:'TDP 10 Thiểm Khê',address:'Lưu Kiếm, Hải Phòng',mapUrl:'https://www.google.com/maps/place/Nh%C3%B4m+k%C3%ADnh+%C4%90%E1%BB%A9c+Huy%E1%BB%81n/@20.9919654,106.626211,17z/data=!3m1!4b1!4m6!3m5!1s0x314a7f8e685e886b:0x19ca48e9c7c58147!8m2!3d20.9919604!4d106.6287913!16s%2Fg%2F11v5_2sjb0?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D'};
 const $=id=>document.getElementById(id);const names=`${CONFIG.groom} & ${CONFIG.bride}`;const date=new Date(CONFIG.date+'T'+CONFIG.time+':00');const endDate=new Date(CONFIG.endDate+'T00:00:00');const dateFmt=d=>d.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'});const weekdayFmt=d=>d.toLocaleDateString('vi-VN',{weekday:'long'}).toUpperCase();
@@ -1291,6 +1276,7 @@ $('heroGroomName').textContent=CONFIG.groom;$('heroBrideName').textContent=CONFI
 const weekdays=['CN','T2','T3','T4','T5','T6','T7'];const first=new Date(date.getFullYear(),date.getMonth(),1).getDay();const total=new Date(date.getFullYear(),date.getMonth()+1,0).getDate();$('calendarDays').innerHTML=weekdays.map(x=>`<span class="dow">${x}</span>`).join('')+Array.from({length:first},()=>'<span></span>').join('')+Array.from({length:total},(_,i)=>`<span class="${i+1>=12&&i+1<=13?'chosen':''}">${i+1}</span>`).join('');
 function tick(){let diff=Math.max(0,date-new Date());$('dd').textContent=String(Math.floor(diff/86400000)).padStart(2,'0');$('hh').textContent=String(Math.floor(diff/3600000)%24).padStart(2,'0');$('mm').textContent=String(Math.floor(diff/60000)%60).padStart(2,'0');$('ss').textContent=String(Math.floor(diff/1000)%60).padStart(2,'0')}tick();setInterval(tick,1000);
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
 // Hoa rơi nhẹ
 function petal(){
  const p=document.createElement('span');p.className='petal';
@@ -1302,20 +1288,14 @@ function petal(){
  document.body.appendChild(p);setTimeout(()=>p.remove(),18000)
 }
 setInterval(petal,1450);
+
 // Phóng to ảnh album
 document.querySelectorAll('.gallery img').forEach(img=>img.addEventListener('click',()=>{$('lightboxImg').src=img.src;$('lightbox').classList.add('open')}));$('closeLightbox').onclick=()=>$('lightbox').classList.remove('open');$('lightbox').onclick=e=>{if(e.target===$('lightbox'))$('lightbox').classList.remove('open')};
 
-// Sổ lời chúc: lưu và hiển thị trên trình duyệt hiện tại
-
+// Sổ lời chúc & Xác nhận tham dự trên Supabase
 const commentKey='weddingComments';
 let invitationToken=new URLSearchParams(location.search).get('to')||'';
 let invitationName='';
-async function api(path, options={}){
- const response=await fetch(path,{...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});
- const data=await response.json().catch(()=>({error:'Lỗi phản hồi máy chủ'}));
- if(!response.ok)throw new Error(data.error||'Có lỗi xảy ra');
- return data;
-}
 
 function showWeddingToast(element,message){
  if(!element)return;
@@ -1329,6 +1309,7 @@ function showWeddingToast(element,message){
   element._toastHideTimer=setTimeout(()=>{element.style.display='none';element.classList.remove('toast-out');},280);
  },3200);
 }
+
 function setGuestName(name){
  invitationName=name||'';
  ['#rsvpForm input[name="name"]','#commentForm input[name="name"]'].forEach(selector=>{
@@ -1336,31 +1317,51 @@ function setGuestName(name){
   if(input&&invitationName){input.value=invitationName;input.readOnly=true;input.classList.add('guest-prefilled');}
  });
 }
+
 async function loadInvitation(){
  if(!invitationToken)return;
- try{
-  const result=await api('/api/invitation?to='+encodeURIComponent(invitationToken));
-  if(result.invitation){setGuestName(result.invitation.name);}
- }catch(error){console.warn('Không tìm thấy thông tin thiệp:',error.message);}
-}
-async function loadComments(){
- try{
-  const result=await api('/api/comments');
-  localStorage.setItem(commentKey,JSON.stringify(result.comments||[]));
-  renderComments();
-  window.dispatchEvent(new CustomEvent('wedding:comments-loaded'));
- }catch(error){
-  console.error(error);
-  $('commentList').innerHTML='<div class="comment-empty">Chưa tải được lời chúc. Vui lòng tải lại trang.</div>';
+ const {data,error}=await sb
+  .from('invitations')
+  .select('name')
+  .eq('token',invitationToken)
+  .maybeSingle();
+ if(!error&&data){
+  setGuestName(data.name);
+ }else if(error){
+  console.warn('Không tìm thấy thông tin thiệp:',error.message);
  }
 }
-function escapeHTML(value){return String(value).replace(/[&<>\"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+
+async function loadComments(){
+ const {data,error}=await sb
+  .from('comments')
+  .select('id, name, message, created_at')
+  .eq('is_visible',true)
+  .order('created_at',{ascending:true});
+ if(error){
+  console.error(error);
+  $('commentList').innerHTML='<div class="comment-empty">Chưa tải được lời chúc. Vui lòng tải lại trang.</div>';
+  return;
+ }
+ const formatted=(data||[]).map(item=>({
+  name:item.name,
+  message:item.message,
+  createdAt:item.created_at
+ }));
+ localStorage.setItem(commentKey,JSON.stringify(formatted));
+ renderComments();
+ window.dispatchEvent(new CustomEvent('wedding:comments-loaded'));
+}
+
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+
 function renderComments(){
  const comments=JSON.parse(localStorage.getItem(commentKey)||'[]');
  $('commentCount').textContent=comments.length+' lời chúc';
  if(!comments.length){$('commentList').innerHTML='<div class="comment-empty">Chưa có lời chúc nào. Hãy là người đầu tiên gửi lời chúc nhé! ♡</div>';return}
  $('commentList').innerHTML=[...comments].reverse().map(c=>`<article class="comment-item"><div class="comment-head"><span class="comment-name">${escapeHTML(c.name)}</span><span class="comment-date">${new Date(c.createdAt).toLocaleDateString('vi-VN')}</span></div><div class="comment-message">${escapeHTML(c.message)}</div></article>`).join('')
 }
+
 $('commentForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const form=e.currentTarget,button=form.querySelector('button[type="submit"]');
@@ -1368,27 +1369,34 @@ $('commentForm').addEventListener('submit',async e=>{
  const name=(invitationName||data.name||'').trim(),message=(data.message||'').trim();
  if(!name||!message)return;
  button.disabled=true;button.textContent='Đang gửi lời chúc…';
- try{
-  const result=await api('/api/comments',{method:'POST',body:JSON.stringify({name,message,invitationToken})});
-  const comments=JSON.parse(localStorage.getItem(commentKey)||'[]');
-  comments.push(result.comment);
-  localStorage.setItem(commentKey,JSON.stringify(comments));
-  form.querySelector('textarea[name="message"]').value='';
-  showWeddingToast($('commentToast'),'Cảm ơn bạn đã gửi lời chúc!');
-  renderComments();
-  window.dispatchEvent(new CustomEvent('wedding:new-comment',{detail:result.comment}));
- }catch(error){alert(error.message||'Không gửi được lời chúc. Vui lòng thử lại.');}
- finally{button.disabled=false;button.textContent='Gửi lời chúc ♡';}
+ const {error}=await sb
+  .from('comments')
+  .insert([{name,message,invitation_token:invitationToken||null}]);
+ button.disabled=false;button.textContent='Gửi lời chúc ♡';
+ if(error){
+  alert('Không gửi được lời chúc: '+error.message);
+  return;
+ }
+ const newComment={name,message,createdAt:new Date().toISOString()};
+ const comments=JSON.parse(localStorage.getItem(commentKey)||'[]');
+ comments.push(newComment);
+ localStorage.setItem(commentKey,JSON.stringify(comments));
+ form.querySelector('textarea[name="message"]').value='';
+ showWeddingToast($('commentToast'),'Cảm ơn bạn đã gửi lời chúc!');
+ renderComments();
+ window.dispatchEvent(new CustomEvent('wedding:new-comment',{detail:newComment}));
 });
+
 loadInvitation();
 loadComments();
-// Livestream lời chúc: cuộn liên tục, tốc độ đều, không dùng timer chuyển cảnh.
+
+// Livestream lời chúc: cuộn liên tục, tốc độ đều
 function startWishStream(){
  const box=$('wishStream'),toggle=$('wishToggle');
  if(!box||!toggle)return;
  const getItems=()=>JSON.parse(localStorage.getItem(commentKey)||'[]');
  const track=document.createElement('div');track.className='wish-track';box.appendChild(track);
- const SPEED=24; // pixel/giây: tăng số này nếu muốn chạy nhanh hơn
+ const SPEED=24;
  let visible=true,offset=0,lastTime=0,raf=0,cursor=0,items=[];
  const makeBubble=item=>{
   const bubble=document.createElement('div');bubble.className='wish-bubble';
@@ -1399,7 +1407,6 @@ function startWishStream(){
  function fillTrack(){
   items=getItems();
   if(!items.length)return;
-  // Nạp đủ các lời chúc hiện có để luồng chạy liền mạch.
   while(track.children.length<Math.max(4,items.length)){
    track.appendChild(makeBubble(items[cursor%items.length]));cursor++;
   }
@@ -1429,12 +1436,10 @@ function startWishStream(){
   if(raf)cancelAnimationFrame(raf);raf=0;lastTime=0;
   if(visible){
    track.innerHTML='';offset=0;cursor=0;fillTrack();
-   // Bổ sung lần nữa sau khi trình duyệt đã đo được chiều cao các thẻ.
    requestAnimationFrame(()=>{if(visible){fillTrack();raf=requestAnimationFrame(animate);}});
   }
  }
  window.addEventListener('wedding:new-comment',()=>{
-  // Lời chúc mới được thêm vào cuối luồng, không làm xáo trộn các thẻ đang chạy.
   items=getItems();
   if(visible&&items.length&&track.children.length<Math.max(4,items.length)){
    track.appendChild(makeBubble(items[(cursor)%items.length]));cursor++;
@@ -1446,23 +1451,30 @@ function startWishStream(){
 } 
 startWishStream();
 
-
-// Gửi xác nhận tham dự lên cơ sở dữ liệu SQL
+// Gửi xác nhận tham dự lên Supabase
 $('rsvpForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const form=e.currentTarget,button=form.querySelector('button[type="submit"]');
  const data=Object.fromEntries(new FormData(form));
- data.name=(invitationName||data.name||'').trim();
- data.invitationToken=invitationToken;
+ const payload={
+  name:(invitationName||data.name||'').trim(),
+  phone:(data.phone||'').trim(),
+  attend:data.attend,
+  guests:data.guests,
+  message:(data.message||'').trim(),
+  invitation_token:invitationToken||null
+ };
  button.disabled=true;button.textContent='Đang gửi…';
- try{
-  await api('/api/rsvps',{method:'POST',body:JSON.stringify(data)});
-  $('toast').textContent='Cảm ơn bạn! Xác nhận tham dự đã được ghi nhận.';
-  showWeddingToast($('toast'),'Cảm ơn bạn! Xác nhận tham dự đã được ghi nhận.');
- }catch(error){alert(error.message||'Không gửi được xác nhận. Vui lòng thử lại.');}
- finally{button.disabled=false;button.textContent='Gửi lời xác nhận ♡';}
+ const {error}=await sb.from('rsvps').insert([payload]);
+ button.disabled=false;button.textContent='Gửi lời xác nhận ♡';
+ if(error){
+  alert('Không gửi được xác nhận: '+error.message);
+  return;
+ }
+ showWeddingToast($('toast'),'Cảm ơn bạn! Xác nhận tham dự đã được ghi nhận.');
 });
-// Nút nhạc: thay URL bằng file nhạc MP3 của bạn
+
+// Nút nhạc
 let audio = null;
 const musicUrl = './1.mp3';
 
@@ -1476,7 +1488,6 @@ function initMusic() {
 
 $('musicBtn').onclick = () => {
     initMusic();
-
     if (audio.paused) {
         audio.play().then(() => {
             $('musicBtn').textContent = 'Ⅱ';
@@ -1487,16 +1498,15 @@ $('musicBtn').onclick = () => {
     }
 };
 
-// Thử tự động phát khi mở thiệp
 window.addEventListener('load', () => {
     initMusic();
-
     audio.play().then(() => {
         $('musicBtn').textContent = 'Ⅱ';
     }).catch(() => {
         $('musicBtn').textContent = '♫';
     });
-});</script>
+});
+</script>
 <script>
 (() => {
   const modal = document.getElementById('giftModal');
@@ -1536,5 +1546,4 @@ window.addEventListener('load', () => {
   });
 })();
 </script>
-
 </body></html>
