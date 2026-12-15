@@ -1408,61 +1408,129 @@ loadComments();
 function startWishStream(){
  const box=$('wishStream'),toggle=$('wishToggle');
  if(!box||!toggle)return;
- const getItems=()=>JSON.parse(localStorage.getItem(commentKey)||'[]');
- const track=document.createElement('div');track.className='wish-track';box.appendChild(track);
+ const getItems=()=>{
+  try{
+   const raw=JSON.parse(localStorage.getItem(commentKey)||'[]');
+   return Array.isArray(raw)?raw.filter(x=>x&&(x.name||x.message)):[];
+  }catch{
+   return[];
+  }
+ };
+ const track=document.createElement('div');
+ track.className='wish-track';
+ box.innerHTML='';
+ box.appendChild(track);
+
  const SPEED=24;
  let visible=true,offset=0,lastTime=0,raf=0,cursor=0,items=[];
+
  const makeBubble=item=>{
-  const bubble=document.createElement('div');bubble.className='wish-bubble';
-  const name=document.createElement('strong');name.textContent=item.name||'Khách mời';
-  const message=document.createElement('span');message.textContent=item.message||'';
-  bubble.append(name,message);return bubble;
+  const bubble=document.createElement('div');
+  bubble.className='wish-bubble';
+  const name=document.createElement('strong');
+  name.textContent=item.name||'Khách mời';
+  const message=document.createElement('span');
+  message.textContent=item.message||'';
+  bubble.append(name,message);
+  return bubble;
  };
+
  function fillTrack(){
   items=getItems();
   if(!items.length)return;
-  while(track.children.length<Math.max(4,items.length)){
-   track.appendChild(makeBubble(items[cursor%items.length]));cursor++;
+  const targetCount=Math.max(4,items.length);
+  while(track.children.length<targetCount){
+   track.appendChild(makeBubble(items[cursor%items.length]));
+   cursor++;
   }
  }
+
  function animate(now){
   if(!visible)return;
   if(!lastTime)lastTime=now;
-  const dt=Math.min((now-lastTime)/1000,.05);lastTime=now;
+  const dt=Math.min((now-lastTime)/1000,.05);
+  lastTime=now;
   offset+=SPEED*dt;
+
   let first=track.firstElementChild;
   while(first){
-   const distance=first.getBoundingClientRect().height+parseFloat(getComputedStyle(track).rowGap||'9');
-   if(offset<distance)break;
+   const h=first.getBoundingClientRect().height;
+   const gap=parseFloat(getComputedStyle(track).rowGap||'9')||9;
+   const distance=h+gap;
+   if(h<=0||offset<distance)break;
    offset-=distance;
    first.remove();
    items=getItems();
-   if(items.length){track.appendChild(makeBubble(items[cursor%items.length]));cursor++;}
+   if(items.length){
+    track.appendChild(makeBubble(items[cursor%items.length]));
+    cursor++;
+   }
    first=track.firstElementChild;
   }
+
   track.style.transform=`translate3d(0,${-offset}px,0)`;
   raf=requestAnimationFrame(animate);
  }
+
  function setVisible(next){
-  visible=next;box.classList.toggle('is-hidden',!visible);
+  visible=Boolean(next);
+  if(raf){
+   cancelAnimationFrame(raf);
+   raf=0;
+  }
+  lastTime=0;
+  offset=0;
+
   toggle.setAttribute('aria-expanded',String(visible));
   toggle.innerHTML=visible?'♡ <span>Ẩn lời chúc</span>':'♡ <span>Hiện lời chúc</span>';
-  if(raf)cancelAnimationFrame(raf);raf=0;lastTime=0;
-  if(visible){
-   track.innerHTML='';offset=0;cursor=0;fillTrack();
-   requestAnimationFrame(()=>{if(visible){fillTrack();raf=requestAnimationFrame(animate);}});
+
+  if(!visible){
+   box.classList.add('is-hidden');
+   box.style.opacity='0';
+   box.style.visibility='hidden';
+   box.style.display='none';
+   return;
   }
+
+  box.style.display='block';
+  box.style.visibility='visible';
+  box.style.opacity='1';
+  box.classList.remove('is-hidden');
+
+  track.innerHTML='';
+  track.style.transform='translate3d(0,0,0)';
+  cursor=0;
+  fillTrack();
+
+  requestAnimationFrame(()=>{
+   if(!visible)return;
+   if(!track.children.length)fillTrack();
+   lastTime=performance.now();
+   raf=requestAnimationFrame(animate);
+  });
  }
+
  window.addEventListener('wedding:new-comment',()=>{
   items=getItems();
-  if(visible&&items.length&&track.children.length<Math.max(4,items.length)){
-   track.appendChild(makeBubble(items[(cursor)%items.length]));cursor++;
+  if(!visible||!items.length)return;
+  if(!track.children.length){
+   fillTrack();
+  }else if(track.children.length<Math.max(4,items.length)){
+   track.appendChild(makeBubble(items[cursor%items.length]));
+   cursor++;
   }
  });
- window.addEventListener('wedding:comments-loaded',()=>{items=getItems();if(visible){track.innerHTML='';offset=0;cursor=0;fillTrack();}});
+
+ window.addEventListener('wedding:comments-loaded',()=>{
+  items=getItems();
+  if(visible){
+   setVisible(true);
+  }
+ });
+
  toggle.addEventListener('click',()=>setVisible(!visible));
  setVisible(true);
-} 
+}
 startWishStream();
 
 // Gửi xác nhận tham dự lên Supabase (+ đồng bộ lời chúc sang bảng comments)
