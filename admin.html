@@ -480,6 +480,7 @@
   <script>
     const SUPABASE_URL = 'https://hntrxixrhmtdjojutsem.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_0pYVYGqQquVGIroLRD2EDQ_c4DnuiWK';
+    const PUBLIC_INVITE_URL = 'https://anvan594.github.io/ThiepCuoi/';
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const $ = id => document.getElementById(id);
@@ -533,7 +534,12 @@
 
     function renderInvites() {
       updateStats();
-      const baseUrl = window.location.href.replace(/[^/]*([?#].*)?$/, 'index.html');
+      const cleanOrigin = PUBLIC_INVITE_URL
+        ? (PUBLIC_INVITE_URL.endsWith('/') ? PUBLIC_INVITE_URL : PUBLIC_INVITE_URL + '/')
+        : (window.location.protocol === 'file:'
+            ? 'https://anvan594.github.io/ThiepCuoi/'
+            : window.location.href.replace(/[^/]*([?#].*)?$/, ''));
+      const baseUrl = cleanOrigin;
       $('inviteTableBody').innerHTML = state.invites.map(item => {
         const fullUrl = `${baseUrl}?to=${encodeURIComponent(item.token)}`;
         return `

@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#79283f">
+  <title>Quản trị Thiệp Cưới | Văn An & Khổng Thư</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --wine: #79283f;
+      --wine-dark: #5b1b2e;
+      --rose: #c87898;
+      --rose-soft: #fdf0f4;
+      --bg: #f8f1ef;
+      --ink: #38262b;
+      --muted: #846d74;
+      --border: #eedadb;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 10% 8%, rgba(215, 123, 142, 0.14), transparent 36%),
+        radial-gradient(circle at 90% 15%, rgba(182, 138, 89, 0.11), transparent 34%),
+        var(--bg);
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .script-title {
+      font-family: 'Great Vibes', cursive;
+      color: var(--wine);
+      font-size: clamp(34px, 6vw, 44px);
+      line-height: 1.1;
+    }
+
+    .serif-heading {
+      font-family: 'Playfair Display', serif;
+      color: var(--wine);
+    }
+
+    .navbar-wine {
+      background: linear-gradient(120deg, var(--wine) 0%, #94334f 100%);
+      box-shadow: 0 8px 24px rgba(121, 40, 63, 0.18);
+      padding: 12px 0;
+    }
+
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      letter-spacing: 0.2px;
+      font-size: clamp(15px, 3.8vw, 19px);
+      white-space: nowrap;
+    }
+
+    .btn-wine {
+      background: linear-gradient(110deg, var(--wine) 0%, #9b3754 100%);
+      color: #fff;
+      border: 0;
+      border-radius: 11px;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(121, 40, 63, 0.2);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .btn-wine:hover,
+    .btn-wine:focus {
+      background: linear-gradient(110deg, var(--wine-dark) 0%, var(--wine) 100%);
+      color: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(121, 40, 63, 0.26);
+    }
+
+    .btn-rose-outline {
+      border: 1px solid #dfb6c4;
+      color: var(--wine);
+      background: #fff;
+      border-radius: 9px;
+      font-weight: 500;
+      transition: all 0.14s ease;
+    }
+
+    .btn-rose-outline:hover {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+      color: var(--wine-dark);
+    }
+
+    .admin-card {
+      background: rgba(255, 253, 252, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(121, 40, 63, 0.06);
+    }
+
+    .form-control {
+      border: 1px solid #e6cfd3;
+      border-radius: 11px;
+      padding: 10px 13px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 16px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3.5px rgba(200, 120, 152, 0.18);
+    }
+
+    .stat-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, #ffffff 0%, #fff6f8 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(121, 40, 63, 0.05);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      height: 100%;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(121, 40, 63, 0.09);
+    }
+
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--rose), var(--wine));
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(24px, 5vw, 32px);
+      font-weight: 700;
+      color: var(--wine);
+      line-height: 1.15;
+    }
+
+    .admin-tabs {
+      border-bottom: 1px solid var(--border);
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .admin-tabs::-webkit-scrollbar { display: none; }
+
+    .admin-tabs .nav-link {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      border-radius: 12px 12px 0 0;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 10px 16px;
+      transition: color 0.14s ease, background 0.14s ease;
+    }
+
+    .admin-tabs .nav-link:hover {
+      color: var(--wine);
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .admin-tabs .nav-link.active {
+      color: var(--wine);
+      background: #fff;
+      border-color: var(--border) var(--border) #fff;
+      box-shadow: inset 0 3px 0 var(--wine);
+    }
+
+    .table-responsive {
+      border-radius: 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .table {
+      margin-bottom: 0;
+      min-width: 560px;
+    }
+
+    .table thead th {
+      background: #fcf3f5 !important;
+      color: var(--wine);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      white-space: nowrap;
+    }
+
+    .table tbody td {
+      padding: 12px 14px;
+      border-color: #f4e6e8;
+      vertical-align: middle;
+      font-size: 13px;
+    }
+
+    .table tbody tr:hover {
+      background: #fff9fa;
+    }
+
+    .row-pending {
+      opacity: 0.65;
+    }
+
+    code.token-pill {
+      background: var(--rose-soft);
+      color: var(--wine);
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid #efd0d8;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .action-group {
+      display: inline-flex;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #6ee7b7;
+      box-shadow: 0 0 8px #6ee7b7;
+    }
+
+    .quick-toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 1090;
+      background: var(--wine);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 26px rgba(91, 27, 46, 0.28);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    .quick-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 767.98px) {
+      body { font-size: 13px; }
+      .navbar .container { gap: 8px; flex-wrap: wrap; }
+      .navbar-brand { width: 100%; margin-bottom: 2px; }
+      .admin-card { border-radius: 14px; padding: 14px !important; }
+      .stat-card { padding: 14px 10px; border-radius: 13px; }
+      .stat-label { font-size: 11px; }
+      .table { min-width: 520px; }
+      .table thead th, .table tbody td { padding: 10px 10px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MÀN HÌNH ĐĂNG NHẬP -->
+  <div id="loginView" class="container py-4 py-sm-5" style="max-width: 430px;">
+    <div class="admin-card p-4 mt-3 mt-sm-5">
+      <div class="text-center mb-4">
+        <div class="script-title">Văn An &amp; Khổng Thư</div>
+        <h5 class="serif-heading fw-bold mt-1 mb-1">Quản Trị Thiệp Cưới</h5>
+        <p class="text-muted small mb-0">Đăng nhập bằng tài khoản Supabase Admin</p>
+      </div>
+      <form id="loginForm">
+        <div class="mb-3">
+          <label class="form-label small fw-semibold" style="color: var(--wine);">Email</label>
+          <input type="email" id="loginEmail" class="form-control" required placeholder="admin@domain.com">
+        </div>
+        <div class="mb-4">
+          <label class="form-label small fw-semibold" style="color: var(--wine);">Mật khẩu</label>
+          <input type="password" id="loginPassword" class="form-control" required placeholder="••••••••">
+        </div>
+        <button type="submit" id="loginBtn" class="btn btn-wine w-100 py-2">Đăng nhập</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH DASHBOARD -->
+  <div id="adminView" class="d-none">
+    <nav class="navbar navbar-wine mb-4">
+      <div class="container">
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <span class="navbar-brand text-white fw-bold mb-0">💍 Admin · Văn An &amp; Khổng Thư</span>
+          <span class="live-pill" id="liveStatus"><span class="live-dot"></span><span>Realtime</span></span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <button id="refreshBtn" type="button" class="btn btn-sm btn-outline-light" title="Tải lại dữ liệu">↻ Làm mới</button>
+          <a href="index.html" target="_blank" rel="noopener" class="btn btn-sm btn-outline-light">Xem thiệp</a>
+          <button id="logoutBtn" type="button" class="btn btn-sm btn-light text-danger fw-semibold">Đăng xuất</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container pb-5">
+      <div id="adminAlert" class="alert alert-danger d-none py-2 px-3 small" role="alert"></div>
+
+      <!-- Thống kê nhanh -->
+      <div class="row g-2 g-md-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-label">Thiệp đã tạo</div>
+            <div class="stat-num" id="statInvites">0</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-label">Khách xác nhận đến</div>
+            <div class="stat-num text-success" id="statAttend">0</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-label">Tổng số người dự kiến</div>
+            <div class="stat-num" id="statGuests">0</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-label">Lời chúc</div>
+            <div class="stat-num" id="statComments">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs chức năng -->
+      <ul class="nav nav-tabs admin-tabs mb-4" id="adminTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-invites" type="button" role="tab">1. Thiệp mời</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-comments" type="button" role="tab">2. Lời chúc</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-rsvps" type="button" role="tab">3. Tham dự (RSVP)</button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- TAB 1: THIỆP MỜI -->
+        <div class="tab-pane fade show active" id="tab-invites" role="tabpanel">
+          <div class="admin-card p-3 p-md-4 mb-4">
+            <h6 class="serif-heading fw-bold mb-3">Tạo link thiệp mời cá nhân hóa</h6>
+            <form id="inviteForm" class="row g-2 g-md-3 align-items-end">
+              <div class="col-12 col-md-4">
+                <label class="form-label small fw-semibold mb-1" style="color: var(--wine);">Tên khách mời</label>
+                <input type="text" id="guestName" class="form-control" required placeholder="VD: Anh Minh &amp; Gia đình">
+              </div>
+              <div class="col-12 col-sm-6 col-md-3">
+                <label class="form-label small fw-semibold mb-1" style="color: var(--wine);">Mã link (tùy chọn)</label>
+                <input type="text" id="guestToken" class="form-control" placeholder="Để trống tự tạo">
+              </div>
+              <div class="col-12 col-sm-6 col-md-3">
+                <label class="form-label small fw-semibold mb-1" style="color: var(--wine);">Ghi chú</label>
+                <input type="text" id="guestNote" class="form-control" placeholder="VD: Bạn bè, Đồng nghiệp">
+              </div>
+              <div class="col-12 col-md-2">
+                <button type="submit" id="createInviteBtn" class="btn btn-wine w-100 py-2">+ Tạo thiệp</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="admin-card p-3 p-md-4">
+            <div class="table-responsive">
+              <table class="table align-middle">
+                <thead>
+                  <tr>
+                    <th>Tên khách mời</th>
+                    <th>Ghi chú</th>
+                    <th>Mã thiệp</th>
+                    <th class="text-end">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="inviteTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: LỜI CHÚC -->
+        <div class="tab-pane fade" id="tab-comments" role="tabpanel">
+          <div class="admin-card p-3 p-md-4">
+            <div class="table-responsive">
+              <table class="table align-middle">
+                <thead>
+                  <tr>
+                    <th>Người gửi</th>
+                    <th>Nội dung lời chúc</th>
+                    <th>Ngày gửi</th>
+                    <th>Trạng thái</th>
+                    <th class="text-end">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="commentTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: RSVP -->
+        <div class="tab-pane fade" id="tab-rsvps" role="tabpanel">
+          <div class="admin-card p-3 p-md-4">
+            <div class="table-responsive">
+              <table class="table align-middle">
+                <thead>
+                  <tr>
+                    <th>Họ tên</th>
+                    <th>SĐT</th>
+                    <th>Tham dự</th>
+                    <th>Số lượng</th>
+                    <th>Lời nhắn</th>
+                    <th class="text-end">Xóa</th>
+                  </tr>
+                </thead>
+                <tbody id="rsvpTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="quickToast" class="quick-toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const SUPABASE_URL = 'https://hntrxixrhmtdjojutsem.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_0pYVYGqQquVGIroLRD2EDQ_c4DnuiWK';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s || '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+
+    const state = {
+      invites: [],
+      comments: [],
+      rsvps: [],
+      realtimeChannel: null
+    };
+
+    let toastTimer = null;
+    function toast(msg) {
+      const el = $('quickToast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    function showAlert(msg) {
+      const el = $('adminAlert');
+      if (!el) return;
+      if (!msg) {
+        el.classList.add('d-none');
+        el.textContent = '';
+        return;
+      }
+      el.textContent = msg;
+      el.classList.remove('d-none');
+    }
+
+    function slugify(str) {
+      return str.normalize('NFD').replace(/[̀-ͯ]/g, '')
+        .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+        .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') + '-' + Math.floor(100 + Math.random() * 900);
+    }
+
+    function updateStats() {
+      $('statInvites').textContent = state.invites.length;
+      $('statComments').textContent = state.comments.length;
+      const attending = state.rsvps.filter(r => r.attend && String(r.attend).startsWith('Có'));
+      const totalGuests = attending.reduce((sum, r) => sum + (parseInt(r.guests, 10) || 1), 0);
+      $('statAttend').textContent = attending.length;
+      $('statGuests').textContent = totalGuests;
+    }
+
+    function renderInvites() {
+      updateStats();
+      const baseUrl = window.location.href.replace(/[^/]*([?#].*)?$/, 'index.html');
+      $('inviteTableBody').innerHTML = state.invites.map(item => {
+        const fullUrl = `${baseUrl}?to=${encodeURIComponent(item.token)}`;
+        return `
+          <tr class="${item._pending ? 'row-pending' : ''}">
+            <td class="fw-semibold" style="color: var(--wine);">${esc(item.name)}</td>
+            <td class="text-muted small">${esc(item.note || '—')}</td>
+            <td><code class="token-pill">${esc(item.token)}</code></td>
+            <td class="text-end">
+              <div class="action-group">
+                <button type="button" class="btn btn-sm btn-rose-outline" data-copy-url="${esc(fullUrl)}">Copy Link</button>
+                <button type="button" class="btn btn-sm btn-outline-danger" data-delete-table="invitations" data-delete-id="${esc(item.id)}">Xóa</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('') || '<tr><td colspan="4" class="text-center text-muted py-4">Chưa có thiệp mời nào</td></tr>';
+    }
+
+    function renderComments() {
+      updateStats();
+      $('commentTableBody').innerHTML = state.comments.map(c => `
+        <tr class="${c._pending ? 'row-pending' : ''}">
+          <td class="fw-semibold" style="color: var(--wine);">${esc(c.name)}</td>
+          <td style="max-width: 340px; white-space: pre-wrap; overflow-wrap: anywhere;">${esc(c.message)}</td>
+          <td class="small text-muted" style="white-space: nowrap;">${new Date(c.created_at || Date.now()).toLocaleString('vi-VN')}</td>
+          <td>
+            <span class="badge rounded-pill ${c.is_visible ? 'bg-success' : 'bg-secondary'}">
+              ${c.is_visible ? 'Đang hiện' : 'Đang ẩn'}
+            </span>
+          </td>
+          <td class="text-end">
+            <div class="action-group">
+              <button type="button" class="btn btn-sm btn-rose-outline" data-toggle-id="${esc(c.id)}" data-next-visible="${!c.is_visible}">
+                ${c.is_visible ? 'Ẩn' : 'Hiện'}
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-danger" data-delete-table="comments" data-delete-id="${esc(c.id)}">Xóa</button>
+            </div>
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="5" class="text-center text-muted py-4">Chưa có lời chúc nào</td></tr>';
+    }
+
+    function renderRsvps() {
+      updateStats();
+      $('rsvpTableBody').innerHTML = state.rsvps.map(r => `
+        <tr class="${r._pending ? 'row-pending' : ''}">
+          <td class="fw-semibold" style="color: var(--wine);">${esc(r.name)}</td>
+          <td style="white-space: nowrap;">${esc(r.phone || '—')}</td>
+          <td>
+            <span class="badge rounded-pill ${String(r.attend || '').startsWith('Có') ? 'bg-success' : 'bg-danger'}">
+              ${esc(r.attend)}
+            </span>
+          </td>
+          <td style="white-space: nowrap;">${esc(r.guests || '—')}</td>
+          <td class="small" style="max-width: 280px; white-space: pre-wrap; overflow-wrap: anywhere;">${esc(r.message || '—')}</td>
+          <td class="text-end">
+            <button type="button" class="btn btn-sm btn-outline-danger" data-delete-table="rsvps" data-delete-id="${esc(r.id)}">Xóa</button>
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="6" class="text-center text-muted py-4">Chưa có phản hồi nào</td></tr>';
+    }
+
+    function subscribeRealtime() {
+      if (state.realtimeChannel) {
+        sb.removeChannel(state.realtimeChannel);
+        state.realtimeChannel = null;
+      }
+
+      const applyChange = (listKey, renderFn, payload) => {
+        const { eventType, new: newRow, old: oldRow } = payload;
+        const list = state[listKey];
+
+        if (eventType === 'INSERT' && newRow) {
+          const tempIdx = list.findIndex(x => x._pending && x.id !== newRow.id && (
+            (listKey === 'invites' && x.token === newRow.token) ||
+            (listKey === 'comments' && x.name === newRow.name && x.message === newRow.message) ||
+            (listKey === 'rsvps' && x.name === newRow.name && x.message === newRow.message)
+          ));
+          if (tempIdx !== -1) {
+            list[tempIdx] = newRow;
+          } else if (!list.some(x => String(x.id) === String(newRow.id))) {
+            list.unshift(newRow);
+          }
+          renderFn();
+          toast('Có dữ liệu mới vừa cập nhật');
+        } else if (eventType === 'UPDATE' && newRow) {
+          const idx = list.findIndex(x => String(x.id) === String(newRow.id));
+          if (idx !== -1) {
+            list[idx] = { ...list[idx], ...newRow, _pending: false };
+            renderFn();
+          }
+        } else if (eventType === 'DELETE' && oldRow) {
+          const next = list.filter(x => String(x.id) !== String(oldRow.id));
+          if (next.length !== list.length) {
+            state[listKey] = next;
+            renderFn();
+          }
+        }
+      };
+
+      state.realtimeChannel = sb
+        .channel('wedding-admin-realtime')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'invitations' }, p => applyChange('invites', renderInvites, p))
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'comments' }, p => applyChange('comments', renderComments, p))
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'rsvps' }, p => applyChange('rsvps', renderRsvps, p))
+        .subscribe(status => {
+          const pill = $('liveStatus');
+          if (!pill) return;
+          if (status === 'SUBSCRIBED') {
+            pill.innerHTML = '<span class="live-dot"></span><span>Realtime</span>';
+          } else {
+            pill.innerHTML = '<span class="live-dot" style="background:#fcd34d;box-shadow:none"></span><span>' + esc(status) + '</span>';
+          }
+        });
+    }
+
+    async function checkAuth() {
+      const { data: { session }, error } = await sb.auth.getSession();
+      if (error) console.warn('Auth session check:', error.message);
+      if (session) {
+        $('loginView').classList.add('d-none');
+        $('adminView').classList.remove('d-none');
+        subscribeRealtime();
+        loadAllData();
+      } else {
+        if (state.realtimeChannel) {
+          sb.removeChannel(state.realtimeChannel);
+          state.realtimeChannel = null;
+        }
+        $('loginView').classList.remove('d-none');
+        $('adminView').classList.add('d-none');
+      }
+    }
+
+    $('loginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = $('loginBtn');
+      btn.disabled = true;
+      btn.textContent = 'Đang đăng nhập…';
+      const { error } = await sb.auth.signInWithPassword({
+        email: $('loginEmail').value.trim(),
+        password: $('loginPassword').value
+      });
+      btn.disabled = false;
+      btn.textContent = 'Đăng nhập';
+      if (error) return alert('Sai email hoặc mật khẩu: ' + error.message);
+      checkAuth();
+    });
+
+    $('logoutBtn').addEventListener('click', async () => {
+      await sb.auth.signOut();
+      checkAuth();
+    });
+
+    $('refreshBtn').addEventListener('click', () => {
+      toast('Đang đồng bộ…');
+      loadAllData();
+    });
+
+    async function loadInvites() {
+      const { data, error } = await sb.from('invitations').select('*').order('created_at', { ascending: false });
+      if (error) {
+        showAlert('Lỗi tải danh sách thiệp mời: ' + error.message);
+        return;
+      }
+      state.invites = data || [];
+      renderInvites();
+    }
+
+    async function loadComments() {
+      const { data, error } = await sb.from('comments').select('*').order('created_at', { ascending: false });
+      if (error) {
+        showAlert('Lỗi tải lời chúc: ' + error.message);
+        return;
+      }
+      state.comments = data || [];
+      renderComments();
+    }
+
+    async function loadRsvps() {
+      const { data, error } = await sb.from('rsvps').select('*').order('created_at', { ascending: false });
+      if (error) {
+        showAlert('Lỗi tải danh sách tham dự: ' + error.message);
+        return;
+      }
+      state.rsvps = data || [];
+      renderRsvps();
+    }
+
+    async function loadAllData() {
+      showAlert('');
+      await Promise.all([loadInvites(), loadComments(), loadRsvps()]);
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        window.prompt('Sao chép đường dẫn:', text);
+        return false;
+      }
+    }
+
+    $('inviteTableBody').addEventListener('click', async e => {
+      const copyBtn = e.target.closest('[data-copy-url]');
+      if (copyBtn) {
+        const url = copyBtn.getAttribute('data-copy-url');
+        await copyText(url);
+        const old = copyBtn.textContent;
+        copyBtn.textContent = 'Đã copy!';
+        toast('Đã sao chép link thiệp');
+        setTimeout(() => { copyBtn.textContent = old; }, 1200);
+        return;
+      }
+
+      const delBtn = e.target.closest('[data-delete-table]');
+      if (delBtn) {
+        await deleteRowOptimistic(
+          delBtn.getAttribute('data-delete-table'),
+          delBtn.getAttribute('data-delete-id'),
+          'invites',
+          renderInvites
+        );
+      }
+    });
+
+    $('inviteForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const name = $('guestName').value.trim();
+      const token = $('guestToken').value.trim() || slugify(name);
+      const note = $('guestNote').value.trim();
+      if (!name) return;
+
+      const tempId = 'temp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+      const tempRow = { id: tempId, name, token, note, created_at: new Date().toISOString(), _pending: true };
+
+      state.invites.unshift(tempRow);
+      renderInvites();
+      e.target.reset();
+      toast('Đã thêm thiệp mời');
+
+      const { data, error } = await sb
+        .from('invitations')
+        .insert([{ name, token, note }])
+        .select()
+        .single();
+
+      if (error) {
+        state.invites = state.invites.filter(x => x.id !== tempId);
+        renderInvites();
+        alert('Lỗi tạo thiệp (có thể trùng mã token): ' + error.message);
+        return;
+      }
+
+      const idx = state.invites.findIndex(x => x.id === tempId);
+      if (idx !== -1 && data) {
+        state.invites[idx] = data;
+        renderInvites();
+      }
+    });
+
+    $('commentTableBody').addEventListener('click', async e => {
+      const toggleBtn = e.target.closest('[data-toggle-id]');
+      if (toggleBtn) {
+        const id = toggleBtn.getAttribute('data-toggle-id');
+        const nextState = toggleBtn.getAttribute('data-next-visible') === 'true';
+        const idx = state.comments.findIndex(x => String(x.id) === String(id));
+        if (idx === -1) return;
+
+        const prevVisible = state.comments[idx].is_visible;
+        state.comments[idx] = { ...state.comments[idx], is_visible: nextState };
+        renderComments();
+        toast(nextState ? 'Đã hiện lời chúc' : 'Đã ẩn lời chúc');
+
+        const { error } = await sb.from('comments').update({ is_visible: nextState }).eq('id', id);
+        if (error) {
+          state.comments[idx] = { ...state.comments[idx], is_visible: prevVisible };
+          renderComments();
+          alert('Lỗi cập nhật trạng thái lời chúc: ' + error.message);
+        }
+        return;
+      }
+
+      const delBtn = e.target.closest('[data-delete-table]');
+      if (delBtn) {
+        await deleteRowOptimistic(
+          delBtn.getAttribute('data-delete-table'),
+          delBtn.getAttribute('data-delete-id'),
+          'comments',
+          renderComments
+        );
+      }
+    });
+
+    $('rsvpTableBody').addEventListener('click', async e => {
+      const delBtn = e.target.closest('[data-delete-table]');
+      if (delBtn) {
+        await deleteRowOptimistic(
+          delBtn.getAttribute('data-delete-table'),
+          delBtn.getAttribute('data-delete-id'),
+          'rsvps',
+          renderRsvps
+        );
+      }
+    });
+
+    async function deleteRowOptimistic(table, id, listKey, renderFn) {
+      if (!confirm('Bạn chắc chắn muốn xóa mục này?')) return;
+      const list = state[listKey];
+      const idx = list.findIndex(x => String(x.id) === String(id));
+      if (idx === -1) return;
+
+      const backupRow = list[idx];
+      state[listKey] = list.filter(x => String(x.id) !== String(id));
+      renderFn();
+      toast('Đã xóa');
+
+      if (String(id).startsWith('temp-')) return;
+
+      const { error } = await sb.from(table).delete().eq('id', id);
+      if (error) {
+        state[listKey].splice(idx, 0, backupRow);
+        renderFn();
+        alert('Lỗi xóa dữ liệu: ' + error.message);
+      }
+    }
+
+    checkAuth();
+  </script>
+</body>
+</html>
