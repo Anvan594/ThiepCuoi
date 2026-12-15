@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#79283f">
-  <title>Quản trị Thiệp Cưới | Văn An & Khổng Thư</title>
+  <title>Quản trị Thiệp Cưới | Nhà Trai &amp; Nhà Gái</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -107,17 +107,76 @@
       box-shadow: 0 10px 28px rgba(121, 40, 63, 0.06);
     }
 
-    .form-control {
+    .side-switcher-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 253, 252, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 18px;
+      box-shadow: 0 8px 24px rgba(121, 40, 63, 0.06);
+    }
+
+    .side-switcher {
+      display: inline-flex;
+      background: #f5e6ea;
+      padding: 5px;
+      border-radius: 14px;
+      gap: 6px;
+      border: 1px solid #ebd2d9;
+    }
+
+    .side-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 9px 18px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .side-btn:hover {
+      color: var(--wine);
+    }
+
+    .side-btn.active {
+      background: linear-gradient(110deg, var(--wine) 0%, #9b3754 100%);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(121, 40, 63, 0.22);
+    }
+
+    .side-badge-groom {
+      background: #e7effb;
+      color: #1e4b8f;
+      border: 1px solid #c7daf5;
+    }
+
+    .side-badge-bride {
+      background: #fce8ef;
+      color: #9b2651;
+      border: 1px solid #f5c6d7;
+    }
+
+    .form-control, .form-select {
       border: 1px solid #e6cfd3;
       border-radius: 11px;
       padding: 10px 13px;
       background: #fff;
       color: var(--ink);
-      font-size: 16px;
+      font-size: 15px;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .form-control:focus {
+    .form-control:focus, .form-select:focus {
       border-color: var(--rose);
       box-shadow: 0 0 0 3.5px rgba(200, 120, 152, 0.18);
     }
@@ -206,7 +265,7 @@
 
     .table {
       margin-bottom: 0;
-      min-width: 560px;
+      min-width: 580px;
     }
 
     .table thead th {
@@ -300,7 +359,9 @@
       .admin-card { border-radius: 14px; padding: 14px !important; }
       .stat-card { padding: 14px 10px; border-radius: 13px; }
       .stat-label { font-size: 11px; }
-      .table { min-width: 520px; }
+      .side-switcher { width: 100%; }
+      .side-btn { flex: 1; justify-content: center; padding: 8px 10px; font-size: 12.5px; }
+      .table { min-width: 540px; }
       .table thead th, .table tbody td { padding: 10px 10px; font-size: 12px; }
     }
   </style>
@@ -339,7 +400,7 @@
         </div>
         <div class="d-flex align-items-center gap-2">
           <button id="refreshBtn" type="button" class="btn btn-sm btn-outline-light" title="Tải lại dữ liệu">↻ Làm mới</button>
-          <a href="index.html" target="_blank" rel="noopener" class="btn btn-sm btn-outline-light">Xem thiệp</a>
+          <a id="previewInviteLink" href="index_groom.html" target="_blank" rel="noopener" class="btn btn-sm btn-outline-light">Xem thiệp Nhà Trai</a>
           <button id="logoutBtn" type="button" class="btn btn-sm btn-light text-danger fw-semibold">Đăng xuất</button>
         </div>
       </div>
@@ -348,11 +409,23 @@
     <div class="container pb-5">
       <div id="adminAlert" class="alert alert-danger d-none py-2 px-3 small" role="alert"></div>
 
-      <!-- Thống kê nhanh -->
+      <!-- BỘ CHỌN NHÀ CHÚ RỂ / NHÀ CÔ DÂU -->
+      <div class="side-switcher-wrap mb-4">
+        <div>
+          <div class="small text-muted fw-semibold text-uppercase" style="letter-spacing: 1px;">Đang quản lý dữ liệu</div>
+          <div class="serif-heading fw-bold fs-5" id="currentSideTitle">🤵 Nhà Chú Rể (Văn An)</div>
+        </div>
+        <div class="side-switcher" role="group" aria-label="Chọn nhà quản lý">
+          <button type="button" class="side-btn active" data-side="groom">🤵 Nhà Chú Rể</button>
+          <button type="button" class="side-btn" data-side="bride">👰 Nhà Cô Dâu</button>
+        </div>
+      </div>
+
+      <!-- Thống kê nhanh theo nhà đang chọn -->
       <div class="row g-2 g-md-3 mb-4">
         <div class="col-6 col-md-3">
           <div class="stat-card">
-            <div class="stat-label">Thiệp đã tạo</div>
+            <div class="stat-label" id="statInvitesLabel">Thiệp Nhà Trai</div>
             <div class="stat-num" id="statInvites">0</div>
           </div>
         </div>
@@ -393,19 +466,26 @@
         <!-- TAB 1: THIỆP MỜI -->
         <div class="tab-pane fade show active" id="tab-invites" role="tabpanel">
           <div class="admin-card p-3 p-md-4 mb-4">
-            <h6 class="serif-heading fw-bold mb-3">Tạo link thiệp mời cá nhân hóa</h6>
+            <h6 class="serif-heading fw-bold mb-3" id="inviteFormHeading">Tạo link thiệp mời · Nhà Chú Rể</h6>
             <form id="inviteForm" class="row g-2 g-md-3 align-items-end">
-              <div class="col-12 col-md-4">
+              <div class="col-12 col-md-3">
+                <label class="form-label small fw-semibold mb-1" style="color: var(--wine);">Bên gia đình</label>
+                <select id="guestSide" class="form-select">
+                  <option value="groom">🤵 Nhà Chú Rể</option>
+                  <option value="bride">👰 Nhà Cô Dâu</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-3">
                 <label class="form-label small fw-semibold mb-1" style="color: var(--wine);">Tên khách mời</label>
                 <input type="text" id="guestName" class="form-control" required placeholder="VD: Anh Minh &amp; Gia đình">
               </div>
-              <div class="col-12 col-sm-6 col-md-3">
+              <div class="col-12 col-sm-6 col-md-2">
                 <label class="form-label small fw-semibold mb-1" style="color: var(--wine);">Mã link (tùy chọn)</label>
-                <input type="text" id="guestToken" class="form-control" placeholder="Để trống tự tạo">
+                <input type="text" id="guestToken" class="form-control" placeholder="Tự tạo">
               </div>
-              <div class="col-12 col-sm-6 col-md-3">
+              <div class="col-12 col-sm-6 col-md-2">
                 <label class="form-label small fw-semibold mb-1" style="color: var(--wine);">Ghi chú</label>
-                <input type="text" id="guestNote" class="form-control" placeholder="VD: Bạn bè, Đồng nghiệp">
+                <input type="text" id="guestNote" class="form-control" placeholder="Bạn bè, Đồng nghiệp">
               </div>
               <div class="col-12 col-md-2">
                 <button type="submit" id="createInviteBtn" class="btn btn-wine w-100 py-2">+ Tạo thiệp</button>
@@ -418,6 +498,7 @@
               <table class="table align-middle">
                 <thead>
                   <tr>
+                    <th>Bên nhà</th>
                     <th>Tên khách mời</th>
                     <th>Ghi chú</th>
                     <th>Mã thiệp</th>
@@ -437,6 +518,7 @@
               <table class="table align-middle">
                 <thead>
                   <tr>
+                    <th>Bên nhà</th>
                     <th>Người gửi</th>
                     <th>Nội dung lời chúc</th>
                     <th>Ngày gửi</th>
@@ -457,6 +539,7 @@
               <table class="table align-middle">
                 <thead>
                   <tr>
+                    <th>Bên nhà</th>
                     <th>Họ tên</th>
                     <th>SĐT</th>
                     <th>Tham dự</th>
@@ -480,6 +563,30 @@
   <script>
     const SUPABASE_URL = 'https://hntrxixrhmtdjojutsem.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_0pYVYGqQquVGIroLRD2EDQ_c4DnuiWK';
+
+    // Đường dẫn public khi copy link thiệp cho từng nhà (sửa lại đúng tên file/route trên GitHub Pages của bạn)
+    const SITE_URLS = {
+      groom: 'https://anvan594.github.io/ThiepCuoi/index_groom.html',
+      bride: 'https://anvan594.github.io/ThiepCuoi/index_bride.html'
+    };
+
+    const SIDE_META = {
+      groom: {
+        label: 'Nhà Chú Rể',
+        short: 'Nhà Trai',
+        title: '🤵 Nhà Chú Rể (Văn An)',
+        previewFile: 'index_groom.html',
+        badgeClass: 'side-badge-groom'
+      },
+      bride: {
+        label: 'Nhà Cô Dâu',
+        short: 'Nhà Gái',
+        title: '👰 Nhà Cô Dâu (Khổng Thư)',
+        previewFile: 'index_bride.html',
+        badgeClass: 'side-badge-bride'
+      }
+    };
+
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const $ = id => document.getElementById(id);
@@ -488,6 +595,7 @@
     }[c]));
 
     const state = {
+      activeSide: localStorage.getItem('weddingAdminSide') || 'groom',
       invites: [],
       comments: [],
       rsvps: [],
@@ -522,22 +630,72 @@
         .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') + '-' + Math.floor(100 + Math.random() * 900);
     }
 
+    function sideBadge(side) {
+      const s = side === 'bride' ? 'bride' : 'groom';
+      const meta = SIDE_META[s];
+      return `<span class="badge rounded-pill ${meta.badgeClass}">${esc(meta.short)}</span>`;
+    }
+
+    function getFiltered(list) {
+      return list.filter(item => (item.side || 'groom') === state.activeSide);
+    }
+
+    function syncSideUI() {
+      const meta = SIDE_META[state.activeSide] || SIDE_META.groom;
+      localStorage.setItem('weddingAdminSide', state.activeSide);
+
+      document.querySelectorAll('.side-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.side === state.activeSide);
+      });
+
+      $('currentSideTitle').textContent = meta.title;
+      $('inviteFormHeading').textContent = `Tạo link thiệp mời · ${meta.label}`;
+      $('statInvitesLabel').textContent = `Thiệp ${meta.short}`;
+      $('guestSide').value = state.activeSide;
+
+      const preview = $('previewInviteLink');
+      if (preview) {
+        preview.href = meta.previewFile;
+        preview.textContent = `Xem thiệp ${meta.short}`;
+      }
+
+      renderInvites();
+      renderComments();
+      renderRsvps();
+    }
+
     function updateStats() {
-      $('statInvites').textContent = state.invites.length;
-      $('statComments').textContent = state.comments.length;
-      const attending = state.rsvps.filter(r => r.attend && String(r.attend).startsWith('Có'));
+      const invites = getFiltered(state.invites);
+      const comments = getFiltered(state.comments);
+      const rsvps = getFiltered(state.rsvps);
+
+      $('statInvites').textContent = invites.length;
+      $('statComments').textContent = comments.length;
+      const attending = rsvps.filter(r => r.attend && String(r.attend).startsWith('Có'));
       const totalGuests = attending.reduce((sum, r) => sum + (parseInt(r.guests, 10) || 1), 0);
       $('statAttend').textContent = attending.length;
       $('statGuests').textContent = totalGuests;
     }
 
+    function getInviteUrl(item) {
+      const side = item.side === 'bride' ? 'bride' : 'groom';
+      const configured = SITE_URLS[side];
+      if (configured) {
+        return `${configured}?to=${encodeURIComponent(item.token)}`;
+      }
+      const file = SIDE_META[side].previewFile;
+      const baseDir = window.location.href.replace(/[^/]*([?#].*)?$/, '');
+      return `${baseDir}${file}?to=${encodeURIComponent(item.token)}`;
+    }
+
     function renderInvites() {
       updateStats();
-      const baseUrl = window.location.href.replace(/[^/]*([?#].*)?$/, 'index.html');
-      $('inviteTableBody').innerHTML = state.invites.map(item => {
-        const fullUrl = `${baseUrl}?to=${encodeURIComponent(item.token)}`;
+      const rows = getFiltered(state.invites);
+      $('inviteTableBody').innerHTML = rows.map(item => {
+        const fullUrl = getInviteUrl(item);
         return `
           <tr class="${item._pending ? 'row-pending' : ''}">
+            <td>${sideBadge(item.side)}</td>
             <td class="fw-semibold" style="color: var(--wine);">${esc(item.name)}</td>
             <td class="text-muted small">${esc(item.note || '—')}</td>
             <td><code class="token-pill">${esc(item.token)}</code></td>
@@ -549,13 +707,15 @@
             </td>
           </tr>
         `;
-      }).join('') || '<tr><td colspan="4" class="text-center text-muted py-4">Chưa có thiệp mời nào</td></tr>';
+      }).join('') || `<tr><td colspan="5" class="text-center text-muted py-4">Chưa có thiệp mời nào cho ${esc(SIDE_META[state.activeSide].label)}</td></tr>`;
     }
 
     function renderComments() {
       updateStats();
-      $('commentTableBody').innerHTML = state.comments.map(c => `
+      const rows = getFiltered(state.comments);
+      $('commentTableBody').innerHTML = rows.map(c => `
         <tr class="${c._pending ? 'row-pending' : ''}">
+          <td>${sideBadge(c.side)}</td>
           <td class="fw-semibold" style="color: var(--wine);">${esc(c.name)}</td>
           <td style="max-width: 340px; white-space: pre-wrap; overflow-wrap: anywhere;">${esc(c.message)}</td>
           <td class="small text-muted" style="white-space: nowrap;">${new Date(c.created_at || Date.now()).toLocaleString('vi-VN')}</td>
@@ -573,13 +733,15 @@
             </div>
           </td>
         </tr>
-      `).join('') || '<tr><td colspan="5" class="text-center text-muted py-4">Chưa có lời chúc nào</td></tr>';
+      `).join('') || `<tr><td colspan="6" class="text-center text-muted py-4">Chưa có lời chúc nào cho ${esc(SIDE_META[state.activeSide].label)}</td></tr>`;
     }
 
     function renderRsvps() {
       updateStats();
-      $('rsvpTableBody').innerHTML = state.rsvps.map(r => `
+      const rows = getFiltered(state.rsvps);
+      $('rsvpTableBody').innerHTML = rows.map(r => `
         <tr class="${r._pending ? 'row-pending' : ''}">
+          <td>${sideBadge(r.side)}</td>
           <td class="fw-semibold" style="color: var(--wine);">${esc(r.name)}</td>
           <td style="white-space: nowrap;">${esc(r.phone || '—')}</td>
           <td>
@@ -593,7 +755,7 @@
             <button type="button" class="btn btn-sm btn-outline-danger" data-delete-table="rsvps" data-delete-id="${esc(r.id)}">Xóa</button>
           </td>
         </tr>
-      `).join('') || '<tr><td colspan="6" class="text-center text-muted py-4">Chưa có phản hồi nào</td></tr>';
+      `).join('') || `<tr><td colspan="7" class="text-center text-muted py-4">Chưa có phản hồi nào cho ${esc(SIDE_META[state.activeSide].label)}</td></tr>`;
     }
 
     function subscribeRealtime() {
@@ -618,7 +780,8 @@
             list.unshift(newRow);
           }
           renderFn();
-          toast('Có dữ liệu mới vừa cập nhật');
+          const rowSide = newRow.side === 'bride' ? 'Nhà Cô Dâu' : 'Nhà Chú Rể';
+          toast(`Có dữ liệu mới (${rowSide})`);
         } else if (eventType === 'UPDATE' && newRow) {
           const idx = list.findIndex(x => String(x.id) === String(newRow.id));
           if (idx !== -1) {
@@ -656,6 +819,7 @@
       if (session) {
         $('loginView').classList.add('d-none');
         $('adminView').classList.remove('d-none');
+        syncSideUI();
         subscribeRealtime();
         loadAllData();
       } else {
@@ -667,6 +831,16 @@
         $('adminView').classList.add('d-none');
       }
     }
+
+    document.querySelectorAll('.side-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextSide = btn.dataset.side === 'bride' ? 'bride' : 'groom';
+        if (state.activeSide === nextSide) return;
+        state.activeSide = nextSide;
+        syncSideUI();
+        toast(`Đang xem ${SIDE_META[nextSide].label}`);
+      });
+    });
 
     $('loginForm').addEventListener('submit', async e => {
       e.preventDefault();
@@ -696,7 +870,7 @@
     async function loadInvites() {
       const { data, error } = await sb.from('invitations').select('*').order('created_at', { ascending: false });
       if (error) {
-        showAlert('Lỗi tải danh sách thiệp mời: ' + error.message);
+        showAlert('Lỗi tải danh sách thiệp mời (kiểm tra đã chạy file supabase_two_sides.sql chưa): ' + error.message);
         return;
       }
       state.invites = data || [];
@@ -763,22 +937,29 @@
 
     $('inviteForm').addEventListener('submit', async e => {
       e.preventDefault();
+      const side = $('guestSide').value === 'bride' ? 'bride' : 'groom';
       const name = $('guestName').value.trim();
       const token = $('guestToken').value.trim() || slugify(name);
       const note = $('guestNote').value.trim();
       if (!name) return;
 
       const tempId = 'temp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
-      const tempRow = { id: tempId, name, token, note, created_at: new Date().toISOString(), _pending: true };
+      const tempRow = { id: tempId, side, name, token, note, created_at: new Date().toISOString(), _pending: true };
 
       state.invites.unshift(tempRow);
-      renderInvites();
+      if (state.activeSide !== side) {
+        state.activeSide = side;
+        syncSideUI();
+      } else {
+        renderInvites();
+      }
       e.target.reset();
-      toast('Đã thêm thiệp mời');
+      $('guestSide').value = state.activeSide;
+      toast(`Đã thêm thiệp (${SIDE_META[side].short})`);
 
       const { data, error } = await sb
         .from('invitations')
-        .insert([{ name, token, note }])
+        .insert([{ side, name, token, note }])
         .select()
         .single();
 
