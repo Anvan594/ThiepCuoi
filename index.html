@@ -1451,26 +1451,44 @@ function startWishStream(){
 } 
 startWishStream();
 
-// Gửi xác nhận tham dự lên Supabase
+// Gửi xác nhận tham dự lên Supabase (+ đồng bộ lời chúc sang bảng comments)
 $('rsvpForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const form=e.currentTarget,button=form.querySelector('button[type="submit"]');
  const data=Object.fromEntries(new FormData(form));
+ const guestName=(invitationName||data.name||'').trim();
+ const wishText=(data.message||'').trim();
  const payload={
-  name:(invitationName||data.name||'').trim(),
+  name:guestName,
   phone:(data.phone||'').trim(),
   attend:data.attend,
   guests:data.guests,
-  message:(data.message||'').trim(),
+  message:wishText,
   invitation_token:invitationToken||null
  };
  button.disabled=true;button.textContent='Đang gửi…';
  const {error}=await sb.from('rsvps').insert([payload]);
- button.disabled=false;button.textContent='Gửi lời xác nhận ♡';
  if(error){
+  button.disabled=false;button.textContent='Gửi lời xác nhận ♡';
   alert('Không gửi được xác nhận: '+error.message);
   return;
  }
+ if(guestName&&wishText){
+  const {error:commentError}=await sb
+   .from('comments')
+   .insert([{name:guestName,message:wishText,invitation_token:invitationToken||null}]);
+  if(!commentError){
+   const newComment={name:guestName,message:wishText,createdAt:new Date().toISOString()};
+   const comments=JSON.parse(localStorage.getItem(commentKey)||'[]');
+   comments.push(newComment);
+   localStorage.setItem(commentKey,JSON.stringify(comments));
+   renderComments();
+   window.dispatchEvent(new CustomEvent('wedding:new-comment',{detail:newComment}));
+  }else{
+   console.warn('Lưu RSVP thành công nhưng chưa đồng bộ lời chúc:',commentError.message);
+  }
+ }
+ button.disabled=false;button.textContent='Gửi lời xác nhận ♡';
  showWeddingToast($('toast'),'Cảm ơn bạn! Xác nhận tham dự đã được ghi nhận.');
 });
 
