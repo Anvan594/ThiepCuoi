@@ -1866,18 +1866,17 @@ document.addEventListener('visibilitychange', () => {
  });
 })();
 </script>
-<script>
-
-// ===== NÚT PLAY TỰ CUỘN THIỆP CHẬM XUỐNG DƯỚI =====
+<<script>
+// ===== NÚT PLAY TỰ CUỘN THIỆP NHANH VÀ MƯỢT (TƯƠNG THÍCH IPHONE/IOS) =====
 (() => {
  const scrollBtn = $('autoScrollBtn');
  if (!scrollBtn) return;
 
- const SCROLL_SPEED_PX_PER_SEC = 200; // Tốc độ cuộn nhanh và mượt (px/giây)
+ const SCROLL_SPEED_PX_PER_SEC = 250; // Tăng lên 360 px/giây (có thể chỉnh 300 - 450 tùy ý)
  let isAutoScrolling = false;
  let lastFrameTime = 0;
  let rafId = 0;
- let fractionalScroll = 0;
+ let virtualScrollY = 0;
 
  function updateScrollButtonUI() {
   const glyph = scrollBtn.querySelector('.auto-scroll-glyph') || scrollBtn;
@@ -1894,17 +1893,18 @@ document.addEventListener('visibilitychange', () => {
  function stopAutoScroll() {
   isAutoScrolling = false;
   lastFrameTime = 0;
-  fractionalScroll = 0;
   if (rafId) {
    cancelAnimationFrame(rafId);
    rafId = 0;
   }
+  // Khôi phục lại scroll-behavior: smooth cho các nút bấm neo (#invitation)
+  document.documentElement.style.scrollBehavior = '';
   updateScrollButtonUI();
  }
 
  function getMaxScrollY() {
   const docEl = document.documentElement;
-  return Math.max(0, (docEl.scrollHeight || document.body.scrollHeight) - window.innerHeight);
+  return Math.max(0, Math.max(docEl.scrollHeight, document.body.scrollHeight) - window.innerHeight);
  }
 
  function stepAutoScroll(now) {
@@ -1915,40 +1915,41 @@ document.addEventListener('visibilitychange', () => {
   lastFrameTime = now;
 
   const maxY = getMaxScrollY();
-  const currentY = window.scrollY || window.pageYOffset || 0;
+  if (maxY <= 0) {
+   rafId = requestAnimationFrame(stepAutoScroll);
+   return;
+  }
 
-  if (currentY >= maxY - 1) {
+  virtualScrollY += SCROLL_SPEED_PX_PER_SEC * dt;
+
+  if (virtualScrollY >= maxY) {
    window.scrollTo(0, maxY);
    stopAutoScroll();
    return;
   }
 
-  fractionalScroll += SCROLL_SPEED_PX_PER_SEC * dt;
-  const stepPx = Math.floor(fractionalScroll);
-  if (stepPx >= 1) {
-   fractionalScroll -= stepPx;
-   const nextY = Math.min(maxY, currentY + stepPx);
-   window.scrollTo(0, nextY);
-   if (nextY >= maxY - 1) {
-    stopAutoScroll();
-    return;
-   }
-  }
-
+  window.scrollTo(0, virtualScrollY);
   rafId = requestAnimationFrame(stepAutoScroll);
  }
 
  function startAutoScroll() {
   const maxY = getMaxScrollY();
-  const currentY = window.scrollY || window.pageYOffset || 0;
-  // Nếu đã ở cuối trang thì cuộn về đầu rồi mới chạy tiếp
-  if (currentY >= maxY - 2) {
-   window.scrollTo({ top: 0, behavior: 'smooth' });
+  let currentY = window.scrollY || window.pageYOffset || 0;
+
+  // Bắt buộc tắt smooth scroll tạm thời để iOS Safari không chặn window.scrollTo()
+  document.documentElement.style.scrollBehavior = 'auto';
+
+  // Nếu đã ở cuối trang thì đưa về đầu trang ngay lập tức rồi mới chạy tiếp
+  if (currentY >= maxY - 2 && maxY > 0) {
+   window.scrollTo(0, 0);
+   currentY = 0;
   }
+
+  virtualScrollY = currentY;
   isAutoScrolling = true;
   lastFrameTime = 0;
-  fractionalScroll = 0;
   updateScrollButtonUI();
+
   if (rafId) cancelAnimationFrame(rafId);
   rafId = requestAnimationFrame(stepAutoScroll);
  }
@@ -1962,15 +1963,22 @@ document.addEventListener('visibilitychange', () => {
   }
  });
 
- // Nếu người dùng chủ động kéo chuột / chạm vuốt / lăn bánh xe thì dừng tự cuộn để tránh giật
+ // Chỉ dừng khi người dùng thực sự lăn chuột hoặc VUỐT màn hình (touchmove),
+ // không dừng khi chỉ chạm nhẹ (touchstart) để bật nhạc/ẩn lời chúc trên iPhone
  const cancelOnManualInput = (e) => {
   if (!isAutoScrolling) return;
-  if (e.target === scrollBtn || scrollBtn.contains(e.target)) return;
+  if (
+   e.target.closest('#autoScrollBtn') ||
+   e.target.closest('#musicBtn') ||
+   e.target.closest('#wishToggle')
+  ) {
+   return;
+  }
   stopAutoScroll();
  };
 
  window.addEventListener('wheel', cancelOnManualInput, { passive: true });
- window.addEventListener('touchstart', cancelOnManualInput, { passive: true });
+ window.addEventListener('touchmove', cancelOnManualInput, { passive: true });
  document.addEventListener('keydown', (e) => {
   if (!isAutoScrolling) return;
   if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', 'Home', 'End'].includes(e.code)) {
@@ -1980,13 +1988,18 @@ document.addEventListener('visibilitychange', () => {
 
  updateScrollButtonUI();
 
- // Tự động chạy cuộn ngay khi mở trang (chờ layout render xong rồi mới bắt đầu)
- window.addEventListener('load', () => {
+ // Tự động chạy khi trang tải xong (hỗ trợ cả trường hợp load đã xong trước đó trên Safari)
+ const initAutoScroll = () => {
   setTimeout(() => {
    if (!isAutoScrolling) startAutoScroll();
-  }, 450);
- }, { once: true });
-})();
+  }, 500);
+ };
 
+ if (document.readyState === 'complete') {
+  initAutoScroll();
+ } else {
+  window.addEventListener('load', initAutoScroll, { once: true });
+ }
+})();
 </script>
 </body></html>
