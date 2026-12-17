@@ -1055,7 +1055,7 @@ body.gift-modal-open {
 .wish-stream {
   position: fixed;
   left: max(14px, calc((100vw - 820px) / 2 + 16px));
-  bottom: 74px;
+  bottom: 28px;
   width: min(340px, calc(100vw - 32px));
   height: min(42vh, 320px);
   z-index: 30;
@@ -1317,7 +1317,7 @@ body.gift-modal-open {
 
   .wish-stream {
     left: 10px;
-    bottom: 66px;
+    bottom: 30px;
     width: min(240px, calc(100vw - 24px));
     height: min(155px, 175px);
   }
@@ -1945,17 +1945,25 @@ document.addEventListener('visibilitychange', () => {
 <script>
 
 // ===== TỰ CUỘN THIỆP: MƯỢT TRÊN SAFARI / iPHONE =====
+// ===== TỰ CUỘN THIỆP: MƯỢT TRÊN iPHONE & KHÔNG DỪNG KHI BẤM NHẠC =====
 (() => {
  const scrollBtn = document.getElementById('autoScrollBtn');
  if (!scrollBtn) return;
 
- const SPEED = 60; // Tốc độ cuộn đều (px/giây). Tăng số này nếu muốn cuộn nhanh hơn.
+ const musicBtn = document.getElementById('musicBtn');
+ const wishToggle = document.getElementById('wishToggle');
+ const ignoredControls = [scrollBtn, musicBtn, wishToggle].filter(Boolean);
+
+ const SPEED = 58;
  let running = false;
  let rafId = 0;
  let lastTime = 0;
  let currentY = 0;
+ let prevHtmlScrollBehavior = '';
 
- const getMax = () => Math.max(0, (document.scrollingElement || document.documentElement).scrollHeight - window.innerHeight);
+ const getScroller = () => document.scrollingElement || document.documentElement || document.body;
+ const getY = () => window.pageYOffset || getScroller().scrollTop || 0;
+ const getMax = () => Math.max(0, getScroller().scrollHeight - window.innerHeight);
 
  function paint() {
   const glyph = scrollBtn.querySelector('.auto-scroll-glyph') || scrollBtn;
@@ -1971,6 +1979,7 @@ document.addEventListener('visibilitychange', () => {
   if (rafId) cancelAnimationFrame(rafId);
   rafId = 0;
   lastTime = 0;
+  document.documentElement.style.scrollBehavior = prevHtmlScrollBehavior;
   paint();
  }
 
@@ -1978,11 +1987,11 @@ document.addEventListener('visibilitychange', () => {
   if (!running) return;
   if (!lastTime) lastTime = now;
 
-  // Tính khoảng thời gian giữa 2 khung hình (giới hạn tối đa 0.05s để chống nhảy cóc khi lag)
   const dt = Math.min((now - lastTime) / 1000, 0.05);
   lastTime = now;
 
   const max = getMax();
+  if (currentY === 0) currentY = getY();
   currentY += SPEED * dt;
 
   if (currentY >= max) {
@@ -1991,7 +2000,6 @@ document.addEventListener('visibilitychange', () => {
    return;
   }
 
-  // Dùng behavior: 'instant' để bypass hoàn toàn scroll-behavior: smooth của CSS
   window.scrollTo({ top: currentY, behavior: 'instant' });
   rafId = requestAnimationFrame(frame);
  }
@@ -2000,11 +2008,14 @@ document.addEventListener('visibilitychange', () => {
   const max = getMax();
   if (max <= 2) return;
 
-  currentY = window.pageYOffset || document.documentElement.scrollTop || 0;
+  currentY = getY();
   if (currentY >= max - 2) {
    currentY = 0;
    window.scrollTo({ top: 0, behavior: 'instant' });
   }
+
+  prevHtmlScrollBehavior = document.documentElement.style.scrollBehavior || '';
+  document.documentElement.style.scrollBehavior = 'auto';
 
   running = true;
   lastTime = 0;
@@ -2018,30 +2029,28 @@ document.addEventListener('visibilitychange', () => {
   if (running) stop(); else start();
  });
 
- // Dừng ngay lập tức khi người dùng tự chạm hoặc cuộn tay
-const musicBtn = document.getElementById('musicBtn');
- const wishToggle = document.getElementById('wishToggle');
- const ignoredControls = [scrollBtn, musicBtn, wishToggle].filter(Boolean);
-
  const stopOnManual = event => {
   if (!running) return;
   if (ignoredControls.some(el => event.target === el || el.contains(event.target))) return;
   stop();
  };
+
  window.addEventListener('wheel', stopOnManual, { passive: true });
  window.addEventListener('touchstart', stopOnManual, { passive: true });
  window.addEventListener('pointerdown', stopOnManual, { passive: true });
  document.addEventListener('keydown', event => {
-  if (running && ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', 'Home', 'End'].includes(event.code)) stop();
+  if (running && ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', 'Home', 'End'].includes(event.code)) {
+   stop();
+  }
  });
 
  paint();
 
- // Tự động chạy gần như tức thì ngay khi khung DOM sẵn sàng (không đợi ảnh/font nặng)
+ let autoStartTimer = 0;
  const triggerAutoStart = () => {
-  setTimeout(() => {
+  autoStartTimer = setTimeout(() => {
    if (!running && document.visibilityState === 'visible') start();
-  }, 300); // Chỉ nghỉ 0.3s để mắt kịp nhìn trang đầu rồi cuộn luôn
+  }, 400);
  };
 
  if (document.readyState === 'loading') {
@@ -2049,6 +2058,13 @@ const musicBtn = document.getElementById('musicBtn');
  } else {
   triggerAutoStart();
  }
+
+ document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && autoStartTimer) {
+   clearTimeout(autoStartTimer);
+   autoStartTimer = 0;
+  }
+ });
 })();
 
 </script>
