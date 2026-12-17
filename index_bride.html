@@ -1316,9 +1316,9 @@ body.gift-modal-open {
 
   .wish-stream {
     left: 10px;
-    bottom: 66px;
-    width: min(190px, calc(100vw - 24px));
-    height: min(18vh, 135px);
+    bottom: 60px;
+    width: min(240px, calc(100vw - 24px));
+    height: min(155px, 175px);
   }
 
   .wish-bubble {
@@ -1931,22 +1931,21 @@ document.addEventListener('visibilitychange', () => {
 </script>
 <script>
 
-// ===== TỰ CUỘN THIỆP: TƯƠNG THÍCH SAFARI / iPHONE =====
+// ===== TỰ CUỘN THIỆP: MƯỢT TRÊN SAFARI / iPHONE =====
 (() => {
- const scrollBtn = $('autoScrollBtn');
+ const scrollBtn = document.getElementById('autoScrollBtn');
  if (!scrollBtn) return;
- const SPEED = 62; // px/giây, cuộn chậm và đều
+ const SPEED = 58; // px/giây, tốc độ trung bình
  let running = false;
- let timer = null;
- let lastTime = 0;
+ let rafId = 0;
+ let startTime = 0;
+ let startY = 0;
+ let targetY = 0;
  let oldScrollBehavior = '';
-
  const getScroller = () => document.scrollingElement || document.documentElement || document.body;
- const getMaxScroll = () => {
-  const el = getScroller();
-  return Math.max(0, el.scrollHeight - (window.innerHeight || el.clientHeight));
- };
- function paintButton() {
+ const getY = () => window.pageYOffset || getScroller().scrollTop || 0;
+ const getMax = () => Math.max(0, getScroller().scrollHeight - window.innerHeight);
+ function paint() {
   const glyph = scrollBtn.querySelector('.auto-scroll-glyph') || scrollBtn;
   glyph.textContent = running ? '❚❚' : '▶';
   scrollBtn.classList.toggle('is-scrolling', running);
@@ -1956,59 +1955,66 @@ document.addEventListener('visibilitychange', () => {
  }
  function stop() {
   running = false;
-  if (timer !== null) { clearInterval(timer); timer = null; }
+  if (rafId) cancelAnimationFrame(rafId);
+  rafId = 0;
   const el = getScroller();
-  if (el && oldScrollBehavior) el.style.scrollBehavior = oldScrollBehavior;
+  if (el) el.style.scrollBehavior = oldScrollBehavior;
   oldScrollBehavior = '';
-  paintButton();
+  paint();
  }
- function tick() {
+ function frame(now) {
   if (!running) return;
-  const now = Date.now();
-  if (!lastTime) lastTime = now;
-  const elapsed = Math.min((now - lastTime) / 1000, 0.12);
-  lastTime = now;
-  const el = getScroller();
-  const max = getMaxScroll();
-  const current = window.pageYOffset || el.scrollTop || 0;
-  if (current >= max - 2) { el.scrollTop = max; stop(); return; }
-  // Ghi trực tiếp scrollTop để tránh CSS scroll-behavior:smooth làm Safari giật/đứng.
-  el.scrollTop = Math.min(max, current + SPEED * elapsed);
-  if (el.scrollTop >= max - 2) { el.scrollTop = max; stop(); }
+  if (!startTime) startTime = now;
+  const distance = targetY - startY;
+  const duration = Math.max(900, Math.abs(distance) / SPEED * 1000);
+  const progress = Math.min(1, (now - startTime) / duration);
+  // Ease-in-out cubic: bắt đầu và kết thúc nhẹ, giữa hành trình đều.
+  const eased = progress < 0.5
+   ? 4 * progress * progress * progress
+   : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+  window.scrollTo(0, startY + distance * eased);
+  if (progress >= 1 || getY() >= getMax() - 2) {
+   window.scrollTo(0, getMax());
+   stop();
+   return;
+  }
+  rafId = requestAnimationFrame(frame);
  }
  function start() {
   const el = getScroller();
-  if (getMaxScroll() <= 2) return;
-  if ((window.pageYOffset || el.scrollTop || 0) >= getMaxScroll() - 2) el.scrollTop = 0;
+  const max = getMax();
+  if (max <= 2) return;
+  if (getY() >= max - 2) window.scrollTo(0, 0);
+  startY = getY();
+  targetY = getMax();
+  startTime = 0;
   oldScrollBehavior = el.style.scrollBehavior || '';
   el.style.scrollBehavior = 'auto';
   running = true;
-  lastTime = 0;
-  paintButton();
-  if (timer !== null) clearInterval(timer);
-  timer = setInterval(tick, 16); // setInterval ổn định hơn RAF trên một số phiên bản iOS
+  paint();
+  rafId = requestAnimationFrame(frame);
  }
- scrollBtn.addEventListener('click', (event) => {
+ scrollBtn.addEventListener('click', event => {
   event.preventDefault();
   event.stopPropagation();
   if (running) stop(); else start();
  });
- const stopOnManual = (event) => {
+ const stopOnManual = event => {
   if (!running) return;
   if (event.target === scrollBtn || scrollBtn.contains(event.target)) return;
   stop();
  };
- window.addEventListener('wheel', stopOnManual, { passive: true });
- window.addEventListener('touchstart', stopOnManual, { passive: true });
- window.addEventListener('pointerdown', stopOnManual, { passive: true });
- document.addEventListener('keydown', (event) => {
+ window.addEventListener('wheel', stopOnManual, {passive:true});
+ window.addEventListener('touchstart', stopOnManual, {passive:true});
+ window.addEventListener('pointerdown', stopOnManual, {passive:true});
+ document.addEventListener('keydown', event => {
   if (running && ['ArrowDown','ArrowUp','PageDown','PageUp','Space','Home','End'].includes(event.code)) stop();
  });
- paintButton();
- // Chỉ tự chạy sau khi trang và nội dung đã ổn định; nút vẫn luôn dùng được.
- const autoStart = () => setTimeout(() => { if (!running) start(); }, 900);
+ paint();
+ // Đợi tải ảnh/font hoàn tất để tính đúng chiều cao trang.
+ const autoStart = () => setTimeout(() => { if (!running) start(); }, 1100);
  if (document.readyState === 'complete') autoStart();
- else window.addEventListener('load', autoStart, { once: true });
+ else window.addEventListener('load', autoStart, {once:true});
 })();
 
 </script>
