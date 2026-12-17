@@ -2021,14 +2021,14 @@ document.addEventListener('visibilitychange', () => {
 
  // Dừng ngay lập tức khi người dùng tự chạm hoặc cuộn tay
 const musicBtn = document.getElementById('musicBtn');
- const wishToggle = document.getElementById('wishToggle');
- const ignoredControls = [scrollBtn, musicBtn, wishToggle].filter(Boolean);
+const wishToggle = document.getElementById('wishToggle');
+const ignoredControls = [scrollBtn, musicBtn, wishToggle].filter(Boolean);
 
- const stopOnManual = event => {
-  if (!running) return;
+const stopOnManual = event => {
+if (!running) return;
   if (ignoredControls.some(el => event.target === el || el.contains(event.target))) return;
   stop();
- };
+};
  window.addEventListener('wheel', stopOnManual, { passive: true });
  window.addEventListener('touchstart', stopOnManual, { passive: true });
  window.addEventListener('pointerdown', stopOnManual, { passive: true });
