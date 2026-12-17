@@ -409,79 +409,68 @@ a, button, .btn, [role="button"] {
 /* ===== CALENDAR & COUNTDOWN ===== */
 .calendar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(112px, auto) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(112px, auto) minmax(0, 1.35fr);
+  grid-template-rows: auto auto;
   align-items: center;
-  width: min(100%, 540px);
+  width: min(100%, 620px);
   min-height: 156px;
   margin: 26px auto 18px;
-  padding: 20px 18px;
+  padding: 18px;
   gap: 8px 12px;
   border: 1px solid #f0dddd;
   border-radius: 16px;
   background: linear-gradient(145deg, #ffffff 0%, #fff9fa 100%);
   box-shadow: 0 8px 24px rgba(120, 29, 42, 0.06);
 }
-
 .calendar .month {
-  grid-column: 1;
-  grid-row: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  text-align: center;
+  grid-column: 1; grid-row: 1;
+  display: flex; align-items: center; justify-content: center;
+  flex-wrap: wrap; text-align: center;
   font-family: 'Playfair Display', serif;
   font-size: clamp(13px, 2.2vw, 18px);
-  font-weight: 600;
-  color: var(--ink);
-  margin: 0;
-  padding: 6px;
+  font-weight: 600; color: var(--ink); margin: 0; padding: 6px;
 }
-
 .calendar .month::after {
-  content: "NĂM 2027";
-  display: block;
-  margin-left: 5px;
-  white-space: nowrap;
+  content: "NĂM 2027"; display: block; margin-left: 5px; white-space: nowrap;
 }
-
 .calendar .date-big {
-  grid-column: 2;
-  grid-row: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 112px;
-  min-height: 96px;
-  padding: 4px 10px;
-  margin: 0;
-  white-space: nowrap;
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(36px, 5.5vw, 50px);
-  font-weight: 700;
-  line-height: 1;
-  color: var(--wine);
-  border-left: 1px solid #dfd0d2;
-  border-right: 1px solid #dfd0d2;
+  grid-column: 2; grid-row: 1;
+  display: flex; align-items: center; justify-content: center;
+  min-width: 112px; min-height: 96px; padding: 4px 10px; margin: 0;
+  white-space: nowrap; font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 5.5vw, 50px); font-weight: 700; line-height: 1;
+  color: var(--wine); border-left: 1px solid #dfd0d2; border-right: 1px solid #dfd0d2;
 }
-
+.mini-calendar {
+  grid-column: 3; grid-row: 1 / 3;
+  align-self: stretch; padding: 8px 10px 7px;
+  border: 1px solid #efcfd5; border-radius: 12px;
+  background: rgba(255,255,255,.62);
+}
+.mini-calendar-title {
+  text-align: center; font: 600 12px 'Playfair Display',serif;
+  letter-spacing: 1.3px; color: var(--wine); margin: 0 0 5px;
+}
+.mini-calendar-grid {
+  display: grid; grid-template-columns: repeat(7,minmax(0,1fr));
+  justify-items: center; align-items: center; gap: 3px 2px;
+}
+.mini-calendar-grid span {
+  display: grid; place-items: center; width: 22px; height: 22px;
+  border-radius: 50%; color: var(--ink); font: 12px 'Playfair Display',serif;
+}
+.mini-calendar-head span {
+  color: var(--wine); font: 600 10px Arial,sans-serif; height: 18px;
+}
+.mini-calendar-grid span.highlight {
+  background: #f7dce2; color: #8b263b; font-weight: 700;
+}
 #calendarWeekday {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  margin-top: 4px;
-  padding-top: 12px;
-  border-top: 1px solid #efe2e2;
-  text-align: center;
-  letter-spacing: 2px;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--wine);
+  grid-column: 1 / 3; grid-row: 2;
+  margin-top: 4px; padding-top: 12px; border-top: 1px solid #efe2e2;
+  text-align: center; letter-spacing: 2px; font-size: 11px;
+  font-weight: 600; color: var(--wine);
 }
-
-#calendarDays {
-  display: none;
-}
-
 .countdown {
   display: flex;
   justify-content: center;
@@ -1255,20 +1244,22 @@ body.gift-modal-open {
   }
 
   .calendar {
-    padding: 16px 10px;
-    min-height: 136px;
-    grid-template-columns: minmax(0, 1fr) minmax(90px, auto) minmax(0, 1fr);
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 10px;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(88px, auto);
+    gap: 7px 6px;
+    margin: 18px auto 14px;
   }
-
-  .calendar .month {
-    font-size: 12px;
-  }
-
-  .calendar .date-big {
-    min-width: 90px;
-    min-height: 78px;
-    font-size: 34px;
-  }
+  .calendar .month { font-size: 11px; padding: 4px 2px; }
+  .calendar .date-big { min-width: 88px; min-height: 58px; padding: 2px 6px; font-size: 30px; }
+  .mini-calendar { grid-column: 1 / -1; grid-row: 2; padding: 7px 8px 6px; }
+  .mini-calendar-title { margin-bottom: 3px; font-size: 11px; }
+  .mini-calendar-grid { gap: 2px 1px; }
+  .mini-calendar-grid span { width: min(7vw, 24px); height: min(7vw, 24px); font-size: 11px; }
+  .mini-calendar-head span { height: 16px; font-size: 9px; }
+  #calendarWeekday { grid-column: 1 / -1; grid-row: 3; margin-top: 1px; padding-top: 8px; font-size: 10px; }
 
   .countdown {
     gap: 6px;
@@ -1326,14 +1317,16 @@ body.gift-modal-open {
   .wish-stream {
     left: 10px;
     bottom: 66px;
-    width: min(240px, calc(100vw - 24px));
-    height: min(28vh, 210px);
+    width: min(190px, calc(100vw - 24px));
+    height: min(18vh, 135px);
   }
 
   .wish-bubble {
-    font-size: 10.5px;
-    padding: 7px 10px;
+    font-size: 9.5px;
+    line-height: 1.35;
+    padding: 6px 8px;
   }
+  .wish-bubble strong { font-size: 9px; }
 
   .music {
     width: 40px;
@@ -1413,7 +1406,22 @@ body.gift-modal-open {
     <div class="journey-bottom"><span class="journey-bottom-flower">✿</span><p>Niềm vui trọn vẹn hơn khi có bạn bên cạnh</p><span class="journey-bottom-flower">✿</span></div>
   </div>
 </section>
-<section class="section reveal"><div class="section-tag">Save the date</div><h2>Ngày chúng mình chung đôi</h2><p class="sub">Sự hiện diện của bạn là niềm vui và niềm hạnh phúc lớn đối với gia đình chúng mình.</p><div class="calendar"><div class="month" id="calendarMonth">THÁNG 07 · 2027</div><div class="days" id="calendarDays"></div><div class="date-big" id="calendarDate">04</div><div id="calendarWeekday">THỨ BẢY</div></div><div class="countdown" id="countdown"><div class="timebox"><b id="dd">00</b><small>NGÀY</small></div><div class="timebox"><b id="hh">00</b><small>GIỜ</small></div><div class="timebox"><b id="mm">00</b><small>PHÚT</small></div><div class="timebox"><b id="ss">00</b><small>GIÂY</small></div></div></section>
+<section class="section reveal"><div class="section-tag">Save the date</div><h2>Ngày chúng mình chung đôi</h2><p class="sub">Sự hiện diện của bạn là niềm vui và niềm hạnh phúc lớn đối với gia đình chúng mình.</p><div class="calendar">
+  <div class="month" id="calendarMonth">THÁNG 03</div>
+  <div class="date-big" id="calendarDate">12–13</div>
+  <div class="mini-calendar" aria-label="Lịch tháng 03 năm 2027">
+    <div class="mini-calendar-title">THÁNG 03</div>
+    <div class="mini-calendar-grid mini-calendar-head"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div>
+    <div class="mini-calendar-grid">
+      <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+      <span>8</span><span>9</span><span>10</span><span>11</span><span class="highlight">12</span><span class="highlight">13</span><span>14</span>
+      <span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span>
+      <span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span>
+      <span>29</span><span>30</span><span>31</span>
+    </div>
+  </div>
+  <div id="calendarWeekday">THỨ SÁU – THỨ BẢY</div>
+</div><div class="countdown" id="countdown"><div class="timebox"><b id="dd">00</b><small>NGÀY</small></div><div class="timebox"><b id="hh">00</b><small>GIỜ</small></div><div class="timebox"><b id="mm">00</b><small>PHÚT</small></div><div class="timebox"><b id="ss">00</b><small>GIÂY</small></div></div></section>
 <section class="section reveal" id="story"><div class="section-tag">Our memories</div><h2>Khoảnh khắc yêu thương</h2><p class="sub">Mỗi bức ảnh là một kỷ niệm, mỗi khoảnh khắc là một điều chúng mình muốn lưu giữ mãi.</p><div class="gallery"><img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=900" alt="Ảnh cưới 1"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=900" alt="Ảnh cưới 2"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=900" alt="Ảnh cưới 3"><img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=900" alt="Ảnh cưới 4"></div></section>
 <section class="section reveal" id="invitation"><div class="section-tag">The invitation</div><h2>Lời mời trân trọng</h2><img class="feature-photo" src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=1000" alt="Cô dâu chú rể"><p class="sub">Hai bên gia đình trân trọng kính mời quý khách đến chung vui và chứng kiến khoảnh khắc hạnh phúc trong ngày trọng đại của chúng mình.</p><div class="details"><div class="detail"><div class="ico">🕊️</div><h3>Thời gian</h3><p id="eventTime">10:30 · Thứ Bảy<br>Ngày 04 tháng 07 năm 2027</p></div><div class="detail"><div class="ico">📍</div><h3>Địa điểm</h3><p id="eventPlace">Tư gia nhà gái<br>Thủy Nguyên, Hải Phòng</p></div></div><a class="btn" id="mapLink" href="https://maps.google.com" target="_blank" rel="noopener">Xem bản đồ</a></section>
 <section class="section reveal" id="rsvp"><div class="section-tag">Be our guest</div><h2>Xác nhận tham dự</h2><p class="sub">Hãy cho chúng mình biết bạn có thể đến chung vui nhé!</p><form class="rsvp" id="rsvpForm"><div class="field"><label>Họ và tên</label><input required name="name" placeholder="Tên của bạn"></div><div class="field"><label>Số điện thoại</label><input name="phone" type="tel" placeholder="Số điện thoại"></div><div class="field"><label for="rsvpAttend">Bạn sẽ tham dự chứ?</label><select name="attend" id="rsvpAttend" required><option value="">Chọn câu trả lời</option><option value="Có, mình sẽ đến">Có, mình sẽ đến</option><option value="Rất tiếc, mình không thể tham dự">Rất tiếc, mình không thể tham dự</option></select></div><div class="field" id="guestsField"><label for="rsvpGuests">Số người tham dự</label><select name="guests" id="rsvpGuests"><option value="0 người">0 người</option><option value="1 người" selected>1 người</option><option value="2 người">2 người</option><option value="3 người">3 người</option><option value="4 người">4 người</option></select></div><div class="field"><label>Lời chúc dành cho cô dâu chú rể</label><textarea name="message" rows="3" placeholder="Gửi lời chúc của bạn..."></textarea></div><button class="btn" type="submit">Gửi lời xác nhận ♡</button><div class="toast" id="toast">Cảm ơn bạn! Xác nhận tham dự đã được ghi nhận.</div></form></section>
@@ -1477,11 +1485,12 @@ const weekdayFmt=d=>d.toLocaleDateString('vi-VN',{weekday:'long'}).toUpperCase()
 $('heroGroomName').textContent=CONFIG.groom;
 $('heroBrideName').textContent=CONFIG.bride;
 $('footerNames').textContent=names;
-$('heroDate').textContent=weekdayFmt(date)+' – '+weekdayFmt(endDate)+' · 12–13 · 03 · 2027';
+const dateRange=`${date.getDate()}–${endDate.getDate()}`;
+$('heroDate').textContent=weekdayFmt(date)+' – '+weekdayFmt(endDate)+' · '+dateRange+' · 03 · 2027';
 $('calendarMonth').textContent='THÁNG 03';
-$('calendarDate').textContent='12–13';
+$('calendarDate').textContent=dateRange;
 $('calendarWeekday').textContent=weekdayFmt(date)+' – '+weekdayFmt(endDate);
-$('eventTime').textContent='Thứ Sáu – Thứ Bảy\nNgày 12–13 tháng 03 năm 2027';
+$('eventTime').textContent=weekdayFmt(date)+' – '+weekdayFmt(endDate)+'\nNgày '+dateRange+' tháng 03 năm 2027';
 $('eventTime').style.whiteSpace='pre-line';
 $('eventPlace').innerHTML='<strong>'+CONFIG.place+'</strong><br>'+CONFIG.address;
 $('mapLink').href=CONFIG.mapUrl;
@@ -1547,7 +1556,7 @@ function setGuestName(name, eventDate, eventTime){
  if(timeText) lines.push('Giờ: '+timeText);
  $('eventTime').textContent=lines.slice(1).join(' · ');
  $('eventTime').style.whiteSpace='pre-line';
- if(!invitationName){$('eventTime').textContent='Thứ Sáu – Thứ Bảy\nNgày 12–13 tháng 03 năm 2027';}
+ if(!invitationName){$('eventTime').textContent=weekdayFmt(date)+' – '+weekdayFmt(endDate)+'\nNgày '+dateRange+' tháng 03 năm 2027';}
  const inviteBox=$('journeyInvite');
  if(inviteBox){
   $('journeyGuestName').textContent=invitationName;
@@ -1927,7 +1936,7 @@ document.addEventListener('visibilitychange', () => {
  const scrollBtn = $('autoScrollBtn');
  if (!scrollBtn) return;
 
- const SCROLL_SPEED_PX_PER_SEC = 150; // Tốc độ cuộn nhanh và mượt (px/giây)
+ const SCROLL_SPEED_PX_PER_SEC = 78; // Tốc độ cuộn nhanh và mượt (px/giây)
  let isAutoScrolling = false;
  let lastFrameTime = 0;
  let rafId = 0;
