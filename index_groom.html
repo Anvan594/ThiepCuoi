@@ -1948,16 +1948,15 @@ document.addEventListener('visibilitychange', () => {
 (() => {
  const scrollBtn = document.getElementById('autoScrollBtn');
  if (!scrollBtn) return;
- const SPEED = 58; // px/giây, tốc độ trung bình
+
+ const SPEED = 60; // Tốc độ cuộn đều (px/giây). Tăng số này nếu muốn cuộn nhanh hơn.
  let running = false;
  let rafId = 0;
- let startTime = 0;
- let startY = 0;
- let targetY = 0;
- let oldScrollBehavior = '';
- const getScroller = () => document.scrollingElement || document.documentElement || document.body;
- const getY = () => window.pageYOffset || getScroller().scrollTop || 0;
- const getMax = () => Math.max(0, getScroller().scrollHeight - window.innerHeight);
+ let lastTime = 0;
+ let currentY = 0;
+
+ const getMax = () => Math.max(0, (document.scrollingElement || document.documentElement).scrollHeight - window.innerHeight);
+
  function paint() {
   const glyph = scrollBtn.querySelector('.auto-scroll-glyph') || scrollBtn;
   glyph.textContent = running ? '❚❚' : '▶';
@@ -1966,79 +1965,90 @@ document.addEventListener('visibilitychange', () => {
   scrollBtn.title = running ? 'Tạm dừng tự cuộn thiệp' : 'Tự cuộn thiệp xuống dưới';
   scrollBtn.setAttribute('aria-label', scrollBtn.title);
  }
+
  function stop() {
   running = false;
   if (rafId) cancelAnimationFrame(rafId);
   rafId = 0;
-  const el = getScroller();
-  if (el) el.style.scrollBehavior = oldScrollBehavior;
-  oldScrollBehavior = '';
+  lastTime = 0;
   paint();
  }
+
  function frame(now) {
   if (!running) return;
-  if (!startTime) startTime = now;
-  const distance = targetY - startY;
-  const duration = Math.max(900, Math.abs(distance) / SPEED * 1000);
-  const progress = Math.min(1, (now - startTime) / duration);
-  // Ease-in-out cubic: bắt đầu và kết thúc nhẹ, giữa hành trình đều.
-  const eased = progress < 0.5
-   ? 4 * progress * progress * progress
-   : 1 - Math.pow(-2 * progress + 2, 3) / 2;
-  window.scrollTo(0, startY + distance * eased);
-  if (progress >= 1 || getY() >= getMax() - 2) {
-   window.scrollTo(0, getMax());
+  if (!lastTime) lastTime = now;
+
+  // Tính khoảng thời gian giữa 2 khung hình (giới hạn tối đa 0.05s để chống nhảy cóc khi lag)
+  const dt = Math.min((now - lastTime) / 1000, 0.05);
+  lastTime = now;
+
+  const max = getMax();
+  currentY += SPEED * dt;
+
+  if (currentY >= max) {
+   window.scrollTo({ top: max, behavior: 'instant' });
    stop();
    return;
   }
+
+  // Dùng behavior: 'instant' để bypass hoàn toàn scroll-behavior: smooth của CSS
+  window.scrollTo({ top: currentY, behavior: 'instant' });
   rafId = requestAnimationFrame(frame);
  }
+
  function start() {
-  const el = getScroller();
   const max = getMax();
   if (max <= 2) return;
-  if (getY() >= max - 2) window.scrollTo(0, 0);
-  startY = getY();
-  targetY = getMax();
-  startTime = 0;
-  oldScrollBehavior = el.style.scrollBehavior || '';
-  el.style.scrollBehavior = 'auto';
+
+  currentY = window.pageYOffset || document.documentElement.scrollTop || 0;
+  if (currentY >= max - 2) {
+   currentY = 0;
+   window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
   running = true;
+  lastTime = 0;
   paint();
   rafId = requestAnimationFrame(frame);
  }
+
  scrollBtn.addEventListener('click', event => {
   event.preventDefault();
   event.stopPropagation();
   if (running) stop(); else start();
  });
+
+ // Dừng ngay lập tức khi người dùng tự chạm hoặc cuộn tay
+const musicBtn = document.getElementById('musicBtn');
+ const wishToggle = document.getElementById('wishToggle');
+ const ignoredControls = [scrollBtn, musicBtn, wishToggle].filter(Boolean);
+
  const stopOnManual = event => {
   if (!running) return;
-  if (event.target === scrollBtn || scrollBtn.contains(event.target)) return;
+  if (ignoredControls.some(el => event.target === el || el.contains(event.target))) return;
   stop();
  };
- window.addEventListener('wheel', stopOnManual, {passive:true});
- window.addEventListener('touchstart', stopOnManual, {passive:true});
- window.addEventListener('pointerdown', stopOnManual, {passive:true});
+ window.addEventListener('wheel', stopOnManual, { passive: true });
+ window.addEventListener('touchstart', stopOnManual, { passive: true });
+ window.addEventListener('pointerdown', stopOnManual, { passive: true });
  document.addEventListener('keydown', event => {
-  if (running && ['ArrowDown','ArrowUp','PageDown','PageUp','Space','Home','End'].includes(event.code)) stop();
+  if (running && ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', 'Home', 'End'].includes(event.code)) stop();
  });
+
  paint();
- // Chờ font và nhịp render đầu tiên ổn định trước khi tự cuộn trong Messenger/iOS.
- let autoStartTimer = 0;
- const autoStart = async () => {
-  try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (_) {}
-  autoStartTimer = setTimeout(() => {
+
+ // Tự động chạy gần như tức thì ngay khi khung DOM sẵn sàng (không đợi ảnh/font nặng)
+ const triggerAutoStart = () => {
+  setTimeout(() => {
    if (!running && document.visibilityState === 'visible') start();
-  }, 2400);
+  }, 300); // Chỉ nghỉ 0.3s để mắt kịp nhìn trang đầu rồi cuộn luôn
  };
- if (document.readyState === 'complete') autoStart();
- else window.addEventListener('load', autoStart, {once:true});
- document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden' && autoStartTimer) {
-   clearTimeout(autoStartTimer); autoStartTimer = 0;
-  }
- });
+
+ if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', triggerAutoStart, { once: true });
+ } else {
+  triggerAutoStart();
+ }
 })();
 
 </script>
