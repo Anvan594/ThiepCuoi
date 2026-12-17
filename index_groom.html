@@ -1931,124 +1931,84 @@ document.addEventListener('visibilitychange', () => {
 </script>
 <script>
 
-// ===== NÚT PLAY TỰ CUỘN THIỆP CHẬM XUỐNG DƯỚI =====
+// ===== TỰ CUỘN THIỆP: TƯƠNG THÍCH SAFARI / iPHONE =====
 (() => {
  const scrollBtn = $('autoScrollBtn');
  if (!scrollBtn) return;
+ const SPEED = 62; // px/giây, cuộn chậm và đều
+ let running = false;
+ let timer = null;
+ let lastTime = 0;
+ let oldScrollBehavior = '';
 
- const SCROLL_SPEED_PX_PER_SEC = 78; // Tốc độ cuộn nhanh và mượt (px/giây)
- let isAutoScrolling = false;
- let lastFrameTime = 0;
- let rafId = 0;
- let fractionalScroll = 0;
-
- function updateScrollButtonUI() {
+ const getScroller = () => document.scrollingElement || document.documentElement || document.body;
+ const getMaxScroll = () => {
+  const el = getScroller();
+  return Math.max(0, el.scrollHeight - (window.innerHeight || el.clientHeight));
+ };
+ function paintButton() {
   const glyph = scrollBtn.querySelector('.auto-scroll-glyph') || scrollBtn;
-  glyph.textContent = isAutoScrolling ? '❚❚' : '▶';
-  if (glyph.style) {
-   glyph.style.transform = isAutoScrolling ? 'translateX(0)' : 'translateX(1px)';
-  }
-  scrollBtn.classList.toggle('is-scrolling', isAutoScrolling);
-  scrollBtn.setAttribute('aria-pressed', String(isAutoScrolling));
-  scrollBtn.title = isAutoScrolling ? 'Tạm dừng tự cuộn thiệp' : 'Tự cuộn thiệp xuống dưới';
+  glyph.textContent = running ? '❚❚' : '▶';
+  scrollBtn.classList.toggle('is-scrolling', running);
+  scrollBtn.setAttribute('aria-pressed', String(running));
+  scrollBtn.title = running ? 'Tạm dừng tự cuộn thiệp' : 'Tự cuộn thiệp xuống dưới';
   scrollBtn.setAttribute('aria-label', scrollBtn.title);
  }
-
- function stopAutoScroll() {
-  isAutoScrolling = false;
-  lastFrameTime = 0;
-  fractionalScroll = 0;
-  if (rafId) {
-   cancelAnimationFrame(rafId);
-   rafId = 0;
-  }
-  updateScrollButtonUI();
+ function stop() {
+  running = false;
+  if (timer !== null) { clearInterval(timer); timer = null; }
+  const el = getScroller();
+  if (el && oldScrollBehavior) el.style.scrollBehavior = oldScrollBehavior;
+  oldScrollBehavior = '';
+  paintButton();
  }
-
- function getMaxScrollY() {
-  const docEl = document.documentElement;
-  return Math.max(0, (docEl.scrollHeight || document.body.scrollHeight) - window.innerHeight);
+ function tick() {
+  if (!running) return;
+  const now = Date.now();
+  if (!lastTime) lastTime = now;
+  const elapsed = Math.min((now - lastTime) / 1000, 0.12);
+  lastTime = now;
+  const el = getScroller();
+  const max = getMaxScroll();
+  const current = window.pageYOffset || el.scrollTop || 0;
+  if (current >= max - 2) { el.scrollTop = max; stop(); return; }
+  // Ghi trực tiếp scrollTop để tránh CSS scroll-behavior:smooth làm Safari giật/đứng.
+  el.scrollTop = Math.min(max, current + SPEED * elapsed);
+  if (el.scrollTop >= max - 2) { el.scrollTop = max; stop(); }
  }
-
- function stepAutoScroll(now) {
-  if (!isAutoScrolling) return;
-  if (!lastFrameTime) lastFrameTime = now;
-
-  const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
-  lastFrameTime = now;
-
-  const maxY = getMaxScrollY();
-  const currentY = window.scrollY || window.pageYOffset || 0;
-
-  if (currentY >= maxY - 1) {
-   window.scrollTo(0, maxY);
-   stopAutoScroll();
-   return;
-  }
-
-  fractionalScroll += SCROLL_SPEED_PX_PER_SEC * dt;
-  const stepPx = Math.floor(fractionalScroll);
-  if (stepPx >= 1) {
-   fractionalScroll -= stepPx;
-   const nextY = Math.min(maxY, currentY + stepPx);
-   window.scrollTo(0, nextY);
-   if (nextY >= maxY - 1) {
-    stopAutoScroll();
-    return;
-   }
-  }
-
-  rafId = requestAnimationFrame(stepAutoScroll);
+ function start() {
+  const el = getScroller();
+  if (getMaxScroll() <= 2) return;
+  if ((window.pageYOffset || el.scrollTop || 0) >= getMaxScroll() - 2) el.scrollTop = 0;
+  oldScrollBehavior = el.style.scrollBehavior || '';
+  el.style.scrollBehavior = 'auto';
+  running = true;
+  lastTime = 0;
+  paintButton();
+  if (timer !== null) clearInterval(timer);
+  timer = setInterval(tick, 16); // setInterval ổn định hơn RAF trên một số phiên bản iOS
  }
-
- function startAutoScroll() {
-  const maxY = getMaxScrollY();
-  const currentY = window.scrollY || window.pageYOffset || 0;
-  // Nếu đã ở cuối trang thì cuộn về đầu rồi mới chạy tiếp
-  if (currentY >= maxY - 2) {
-   window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-  isAutoScrolling = true;
-  lastFrameTime = 0;
-  fractionalScroll = 0;
-  updateScrollButtonUI();
-  if (rafId) cancelAnimationFrame(rafId);
-  rafId = requestAnimationFrame(stepAutoScroll);
- }
-
- scrollBtn.addEventListener('click', (e) => {
-  e.stopPropagation();
-  if (isAutoScrolling) {
-   stopAutoScroll();
-  } else {
-   startAutoScroll();
-  }
+ scrollBtn.addEventListener('click', (event) => {
+  event.preventDefault();
+  event.stopPropagation();
+  if (running) stop(); else start();
  });
-
- // Nếu người dùng chủ động kéo chuột / chạm vuốt / lăn bánh xe thì dừng tự cuộn để tránh giật
- const cancelOnManualInput = (e) => {
-  if (!isAutoScrolling) return;
-  if (e.target === scrollBtn || scrollBtn.contains(e.target)) return;
-  stopAutoScroll();
+ const stopOnManual = (event) => {
+  if (!running) return;
+  if (event.target === scrollBtn || scrollBtn.contains(event.target)) return;
+  stop();
  };
-
- window.addEventListener('wheel', cancelOnManualInput, { passive: true });
- window.addEventListener('touchstart', cancelOnManualInput, { passive: true });
- document.addEventListener('keydown', (e) => {
-  if (!isAutoScrolling) return;
-  if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', 'Home', 'End'].includes(e.code)) {
-   stopAutoScroll();
-  }
+ window.addEventListener('wheel', stopOnManual, { passive: true });
+ window.addEventListener('touchstart', stopOnManual, { passive: true });
+ window.addEventListener('pointerdown', stopOnManual, { passive: true });
+ document.addEventListener('keydown', (event) => {
+  if (running && ['ArrowDown','ArrowUp','PageDown','PageUp','Space','Home','End'].includes(event.code)) stop();
  });
-
- updateScrollButtonUI();
-
- // Tự động chạy cuộn ngay khi mở trang (chờ layout render xong rồi mới bắt đầu)
- window.addEventListener('load', () => {
-  setTimeout(() => {
-   if (!isAutoScrolling) startAutoScroll();
-  }, 450);
- }, { once: true });
+ paintButton();
+ // Chỉ tự chạy sau khi trang và nội dung đã ổn định; nút vẫn luôn dùng được.
+ const autoStart = () => setTimeout(() => { if (!running) start(); }, 900);
+ if (document.readyState === 'complete') autoStart();
+ else window.addEventListener('load', autoStart, { once: true });
 })();
 
 </script>

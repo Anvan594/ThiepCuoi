@@ -1423,7 +1423,7 @@ body.gift-modal-open {
   <div id="calendarWeekday">THỨ SÁU – THỨ BẢY</div>
 </div><div class="countdown" id="countdown"><div class="timebox"><b id="dd">00</b><small>NGÀY</small></div><div class="timebox"><b id="hh">00</b><small>GIỜ</small></div><div class="timebox"><b id="mm">00</b><small>PHÚT</small></div><div class="timebox"><b id="ss">00</b><small>GIÂY</small></div></div></section>
 <section class="section reveal" id="story"><div class="section-tag">Our memories</div><h2>Khoảnh khắc yêu thương</h2><p class="sub">Mỗi bức ảnh là một kỷ niệm, mỗi khoảnh khắc là một điều chúng mình muốn lưu giữ mãi.</p><div class="gallery"><img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=900" alt="Ảnh cưới 1"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=900" alt="Ảnh cưới 2"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=900" alt="Ảnh cưới 3"><img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=900" alt="Ảnh cưới 4"></div></section>
-<section class="section reveal" id="invitation"><div class="section-tag">The invitation</div><h2>Lời mời trân trọng</h2><img class="feature-photo" src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=1000" alt="Cô dâu chú rể"><p class="sub">Hai bên gia đình trân trọng kính mời quý khách đến chung vui và chứng kiến khoảnh khắc hạnh phúc trong ngày trọng đại của chúng mình.</p><div class="details"><div class="detail"><div class="ico">🕊️</div><h3>Thời gian</h3><p id="eventTime">10:30 · Thứ Bảy<br>Ngày 04 tháng 07 năm 2027</p></div><div class="detail"><div class="ico">📍</div><h3>Địa điểm</h3><p id="eventPlace">Tư gia nhà gái<br>Thủy Nguyên, Hải Phòng</p></div></div><a class="btn" id="mapLink" href="https://maps.google.com" target="_blank" rel="noopener">Xem bản đồ</a></section>
+<section class="section reveal" id="invitation"><div class="section-tag">The invitation</div><h2>Lời mời trân trọng</h2><img class="feature-photo" src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=1000" alt="Cô dâu chú rể"><p class="sub">Hai bên gia đình trân trọng kính mời quý khách đến chung vui và chứng kiến khoảnh khắc hạnh phúc trong ngày trọng đại của chúng mình.</p><div class="details"><div class="detail"><div class="ico">🕊️</div><h3>Thời gian</h3><p id="eventTime">10:30 · Thứ Bảy<br>Ngày 04 tháng 07 năm 2027</p></div><div class="detail"><div class="ico">📍</div><h3>Địa điểm</h3><p id="eventPlace">Tư gia nhà gái<br> Vĩnh Am-Hải Phòng</p></div></div><a class="btn" id="mapLink" href="https://maps.google.com" target="_blank" rel="noopener">Xem bản đồ</a></section>
 <section class="section reveal" id="rsvp"><div class="section-tag">Be our guest</div><h2>Xác nhận tham dự</h2><p class="sub">Hãy cho chúng mình biết bạn có thể đến chung vui nhé!</p><form class="rsvp" id="rsvpForm"><div class="field"><label>Họ và tên</label><input required name="name" placeholder="Tên của bạn"></div><div class="field"><label>Số điện thoại</label><input name="phone" type="tel" placeholder="Số điện thoại"></div><div class="field"><label for="rsvpAttend">Bạn sẽ tham dự chứ?</label><select name="attend" id="rsvpAttend" required><option value="">Chọn câu trả lời</option><option value="Có, mình sẽ đến">Có, mình sẽ đến</option><option value="Rất tiếc, mình không thể tham dự">Rất tiếc, mình không thể tham dự</option></select></div><div class="field" id="guestsField"><label for="rsvpGuests">Số người tham dự</label><select name="guests" id="rsvpGuests"><option value="0 người">0 người</option><option value="1 người" selected>1 người</option><option value="2 người">2 người</option><option value="3 người">3 người</option><option value="4 người">4 người</option></select></div><div class="field"><label>Lời chúc dành cho cô dâu chú rể</label><textarea name="message" rows="3" placeholder="Gửi lời chúc của bạn..."></textarea></div><button class="btn" type="submit">Gửi lời xác nhận ♡</button><div class="toast" id="toast">Cảm ơn bạn! Xác nhận tham dự đã được ghi nhận.</div></form></section>
 
 <section class="section reveal gift-section" id="gift">
@@ -1475,7 +1475,7 @@ const SUPABASE_ANON_KEY = 'sb_publishable_0pYVYGqQquVGIroLRD2EDQ_c4DnuiWK';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 // ===== CHỈNH THÔNG TIN ĐÁM CƯỚI TẠI ĐÂY =====
-const CONFIG={groom:'Văn An',bride:'Khổng Thư',date:'2027-03-12',time:'00:00',endDate:'2027-03-13',place:'Tư gia Nhà Gái',address:'Hải Phòng',mapUrl:'https://www.google.com/maps/place/Nh%C3%B4m+k%C3%ADnh+%C4%90%E1%BB%A9c+Huy%E1%BB%81n/@20.9919654,106.626211,17z/data=!3m1!4b1!4m6!3m5!1s0x314a7f8e685e886b:0x19ca48e9c7c58147!8m2!3d20.9919604!4d106.6287913!16s%2Fg%2F11v5_2sjb0?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D'};
+const CONFIG={groom:'Văn An',bride:'Khổng Thư',date:'2027-03-12',time:'00:00',endDate:'2027-03-13',place:'Tư gia Nhà Gái',address:'Vĩnh Am-Hải Phòng',mapUrl:'https://maps.app.goo.gl/FSukJdv2bjAo3bJw8'};
 const $=id=>document.getElementById(id);
 const names=`${CONFIG.bride} & ${CONFIG.groom}`;
 const date=new Date(CONFIG.date+'T'+CONFIG.time+':00');
@@ -1896,7 +1896,7 @@ document.addEventListener('visibilitychange', () => {
  const openBtn = document.getElementById('openGiftModal');
  const closeItems = modal ? modal.querySelectorAll('[data-close-gift]') : [];
  const copyBtn = document.getElementById('copyGiftAccount');
- const accountNumber = '0000000000';
+ const accountNumber = '1040164365';
  if (!modal || !openBtn) return;
 
  const openModal = () => {
@@ -1931,124 +1931,84 @@ document.addEventListener('visibilitychange', () => {
 </script>
 <script>
 
-// ===== NÚT PLAY TỰ CUỘN THIỆP CHẬM XUỐNG DƯỚI =====
+// ===== TỰ CUỘN THIỆP: TƯƠNG THÍCH SAFARI / iPHONE =====
 (() => {
  const scrollBtn = $('autoScrollBtn');
  if (!scrollBtn) return;
+ const SPEED = 62; // px/giây, cuộn chậm và đều
+ let running = false;
+ let timer = null;
+ let lastTime = 0;
+ let oldScrollBehavior = '';
 
- const SCROLL_SPEED_PX_PER_SEC = 78; // Tốc độ cuộn nhanh và mượt (px/giây)
- let isAutoScrolling = false;
- let lastFrameTime = 0;
- let rafId = 0;
- let fractionalScroll = 0;
-
- function updateScrollButtonUI() {
+ const getScroller = () => document.scrollingElement || document.documentElement || document.body;
+ const getMaxScroll = () => {
+  const el = getScroller();
+  return Math.max(0, el.scrollHeight - (window.innerHeight || el.clientHeight));
+ };
+ function paintButton() {
   const glyph = scrollBtn.querySelector('.auto-scroll-glyph') || scrollBtn;
-  glyph.textContent = isAutoScrolling ? '❚❚' : '▶';
-  if (glyph.style) {
-   glyph.style.transform = isAutoScrolling ? 'translateX(0)' : 'translateX(1px)';
-  }
-  scrollBtn.classList.toggle('is-scrolling', isAutoScrolling);
-  scrollBtn.setAttribute('aria-pressed', String(isAutoScrolling));
-  scrollBtn.title = isAutoScrolling ? 'Tạm dừng tự cuộn thiệp' : 'Tự cuộn thiệp xuống dưới';
+  glyph.textContent = running ? '❚❚' : '▶';
+  scrollBtn.classList.toggle('is-scrolling', running);
+  scrollBtn.setAttribute('aria-pressed', String(running));
+  scrollBtn.title = running ? 'Tạm dừng tự cuộn thiệp' : 'Tự cuộn thiệp xuống dưới';
   scrollBtn.setAttribute('aria-label', scrollBtn.title);
  }
-
- function stopAutoScroll() {
-  isAutoScrolling = false;
-  lastFrameTime = 0;
-  fractionalScroll = 0;
-  if (rafId) {
-   cancelAnimationFrame(rafId);
-   rafId = 0;
-  }
-  updateScrollButtonUI();
+ function stop() {
+  running = false;
+  if (timer !== null) { clearInterval(timer); timer = null; }
+  const el = getScroller();
+  if (el && oldScrollBehavior) el.style.scrollBehavior = oldScrollBehavior;
+  oldScrollBehavior = '';
+  paintButton();
  }
-
- function getMaxScrollY() {
-  const docEl = document.documentElement;
-  return Math.max(0, (docEl.scrollHeight || document.body.scrollHeight) - window.innerHeight);
+ function tick() {
+  if (!running) return;
+  const now = Date.now();
+  if (!lastTime) lastTime = now;
+  const elapsed = Math.min((now - lastTime) / 1000, 0.12);
+  lastTime = now;
+  const el = getScroller();
+  const max = getMaxScroll();
+  const current = window.pageYOffset || el.scrollTop || 0;
+  if (current >= max - 2) { el.scrollTop = max; stop(); return; }
+  // Ghi trực tiếp scrollTop để tránh CSS scroll-behavior:smooth làm Safari giật/đứng.
+  el.scrollTop = Math.min(max, current + SPEED * elapsed);
+  if (el.scrollTop >= max - 2) { el.scrollTop = max; stop(); }
  }
-
- function stepAutoScroll(now) {
-  if (!isAutoScrolling) return;
-  if (!lastFrameTime) lastFrameTime = now;
-
-  const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
-  lastFrameTime = now;
-
-  const maxY = getMaxScrollY();
-  const currentY = window.scrollY || window.pageYOffset || 0;
-
-  if (currentY >= maxY - 1) {
-   window.scrollTo(0, maxY);
-   stopAutoScroll();
-   return;
-  }
-
-  fractionalScroll += SCROLL_SPEED_PX_PER_SEC * dt;
-  const stepPx = Math.floor(fractionalScroll);
-  if (stepPx >= 1) {
-   fractionalScroll -= stepPx;
-   const nextY = Math.min(maxY, currentY + stepPx);
-   window.scrollTo(0, nextY);
-   if (nextY >= maxY - 1) {
-    stopAutoScroll();
-    return;
-   }
-  }
-
-  rafId = requestAnimationFrame(stepAutoScroll);
+ function start() {
+  const el = getScroller();
+  if (getMaxScroll() <= 2) return;
+  if ((window.pageYOffset || el.scrollTop || 0) >= getMaxScroll() - 2) el.scrollTop = 0;
+  oldScrollBehavior = el.style.scrollBehavior || '';
+  el.style.scrollBehavior = 'auto';
+  running = true;
+  lastTime = 0;
+  paintButton();
+  if (timer !== null) clearInterval(timer);
+  timer = setInterval(tick, 16); // setInterval ổn định hơn RAF trên một số phiên bản iOS
  }
-
- function startAutoScroll() {
-  const maxY = getMaxScrollY();
-  const currentY = window.scrollY || window.pageYOffset || 0;
-  // Nếu đã ở cuối trang thì cuộn về đầu rồi mới chạy tiếp
-  if (currentY >= maxY - 2) {
-   window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-  isAutoScrolling = true;
-  lastFrameTime = 0;
-  fractionalScroll = 0;
-  updateScrollButtonUI();
-  if (rafId) cancelAnimationFrame(rafId);
-  rafId = requestAnimationFrame(stepAutoScroll);
- }
-
- scrollBtn.addEventListener('click', (e) => {
-  e.stopPropagation();
-  if (isAutoScrolling) {
-   stopAutoScroll();
-  } else {
-   startAutoScroll();
-  }
+ scrollBtn.addEventListener('click', (event) => {
+  event.preventDefault();
+  event.stopPropagation();
+  if (running) stop(); else start();
  });
-
- // Nếu người dùng chủ động kéo chuột / chạm vuốt / lăn bánh xe thì dừng tự cuộn để tránh giật
- const cancelOnManualInput = (e) => {
-  if (!isAutoScrolling) return;
-  if (e.target === scrollBtn || scrollBtn.contains(e.target)) return;
-  stopAutoScroll();
+ const stopOnManual = (event) => {
+  if (!running) return;
+  if (event.target === scrollBtn || scrollBtn.contains(event.target)) return;
+  stop();
  };
-
- window.addEventListener('wheel', cancelOnManualInput, { passive: true });
- window.addEventListener('touchstart', cancelOnManualInput, { passive: true });
- document.addEventListener('keydown', (e) => {
-  if (!isAutoScrolling) return;
-  if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', 'Home', 'End'].includes(e.code)) {
-   stopAutoScroll();
-  }
+ window.addEventListener('wheel', stopOnManual, { passive: true });
+ window.addEventListener('touchstart', stopOnManual, { passive: true });
+ window.addEventListener('pointerdown', stopOnManual, { passive: true });
+ document.addEventListener('keydown', (event) => {
+  if (running && ['ArrowDown','ArrowUp','PageDown','PageUp','Space','Home','End'].includes(event.code)) stop();
  });
-
- updateScrollButtonUI();
-
- // Tự động chạy cuộn ngay khi mở trang (chờ layout render xong rồi mới bắt đầu)
- window.addEventListener('load', () => {
-  setTimeout(() => {
-   if (!isAutoScrolling) startAutoScroll();
-  }, 450);
- }, { once: true });
+ paintButton();
+ // Chỉ tự chạy sau khi trang và nội dung đã ổn định; nút vẫn luôn dùng được.
+ const autoStart = () => setTimeout(() => { if (!running) start(); }, 900);
+ if (document.readyState === 'complete') autoStart();
+ else window.addEventListener('load', autoStart, { once: true });
 })();
 
 </script>
