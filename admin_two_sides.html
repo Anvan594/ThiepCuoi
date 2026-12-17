@@ -468,18 +468,26 @@
           <div class="admin-card p-3 p-md-4 mb-4">
             <h6 class="serif-heading fw-bold mb-3" id="inviteFormHeading">Tạo link thiệp mời · Nhà Chú Rể</h6>
             <form id="inviteForm" class="row g-2 g-md-3 align-items-end">
-              <div class="col-12 col-md-3">
+              <div class="col-12 col-md-2">
                 <label class="form-label small fw-semibold mb-1" style="color: var(--wine);">Bên gia đình</label>
                 <select id="guestSide" class="form-select">
                   <option value="groom">🤵 Nhà Chú Rể</option>
                   <option value="bride">👰 Nhà Cô Dâu</option>
                 </select>
               </div>
-              <div class="col-12 col-md-3">
+              <div class="col-12 col-md-2">
                 <label class="form-label small fw-semibold mb-1" style="color: var(--wine);">Tên khách mời</label>
                 <input type="text" id="guestName" class="form-control" required placeholder="VD: Anh Minh &amp; Gia đình">
               </div>
-              <div class="col-12 col-sm-6 col-md-2">
+              <div class="col-6 col-md-2">
+                <label class="form-label small fw-semibold mb-1" style="color: var(--wine);">Ngày tổ chức</label>
+                <input type="date" id="guestDate" class="form-control" value="2027-03-12" required>
+              </div>
+              <div class="col-6 col-md-2">
+                <label class="form-label small fw-semibold mb-1" style="color: var(--wine);">Giờ tổ chức</label>
+                <input type="time" id="guestTime" class="form-control" required>
+              </div>
+              <div class="col-12 col-sm-6 col-md-1">
                 <label class="form-label small fw-semibold mb-1" style="color: var(--wine);">Mã link (tùy chọn)</label>
                 <input type="text" id="guestToken" class="form-control" placeholder="Tự tạo">
               </div>
@@ -941,10 +949,12 @@
       const name = $('guestName').value.trim();
       const token = $('guestToken').value.trim() || slugify(name);
       const note = $('guestNote').value.trim();
-      if (!name) return;
+      const event_date = $('guestDate').value;
+      const event_time = $('guestTime').value;
+      if (!name || !event_date || !event_time) return;
 
       const tempId = 'temp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
-      const tempRow = { id: tempId, side, name, token, note, created_at: new Date().toISOString(), _pending: true };
+      const tempRow = { id: tempId, side, name, token, note, event_date, event_time, created_at: new Date().toISOString(), _pending: true };
 
       state.invites.unshift(tempRow);
       if (state.activeSide !== side) {
@@ -959,7 +969,7 @@
 
       const { data, error } = await sb
         .from('invitations')
-        .insert([{ side, name, token, note }])
+        .insert([{ side, name, token, note, event_date, event_time }])
         .select()
         .single();
 

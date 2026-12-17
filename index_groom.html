@@ -382,6 +382,30 @@ a, button, .btn, [role="button"] {
   font-size: 13px;
 }
 
+
+.journey-invite {
+  position: relative; overflow: hidden; margin: 18px auto 16px; padding: 19px 16px 17px;
+  max-width: 560px; text-align: center; border: 1px solid #ead8d2; border-radius: 15px;
+  background: linear-gradient(135deg, #fffaf8 0%, #fff 48%, #fff8f7 100%);
+  box-shadow: 0 5px 18px rgba(126, 78, 83, .06);
+}
+.journey-invite[hidden] { display: none !important; }
+.journey-invite-ornament { color: #b38b60; font-size: 16px; letter-spacing: 5px; line-height: 1; }
+.journey-invite-kicker { margin: 9px 0 8px; color: #b18b78; font-size: 9px; font-weight: 700; letter-spacing: 2.2px; }
+.journey-invite-label { margin: 0 0 5px; color: #927276; font-family: 'Playfair Display', serif; font-size: 15px; font-style: italic; }
+.journey-invite-name { display: block; color: #793d4d; font-family: 'Playfair Display', serif; font-size: clamp(21px, 4vw, 26px); font-weight: 600; line-height: 1.35; }
+.journey-invite-note { max-width: 420px; margin: 7px auto 13px; color: #8d7775; font-size: 12px; line-height: 1.6; }
+.journey-invite-meta { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.journey-invite-meta span { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border: 1px solid #efdfda; border-radius: 30px; background: rgba(255,255,255,.8); color: #795d61; font-size: 11.5px; white-space: nowrap; }
+.journey-invite-meta i { color: #b18b60; font-size: 14px; font-style: normal; }
+.journey-invite-meta b { font-weight: 500; }
+.journey-invite-ornament-bottom { margin-top: 13px; font-size: 13px; }
+@media (max-width: 520px) {
+  .journey-invite { margin: 14px auto 13px; padding: 16px 10px 14px; }
+  .journey-invite-note { font-size: 11px; }
+  .journey-invite-meta { gap: 6px; }
+  .journey-invite-meta span { padding: 6px 9px; font-size: 10.5px; }
+}
 /* ===== CALENDAR & COUNTDOWN ===== */
 .calendar {
   display: grid;
@@ -1374,7 +1398,19 @@ body.gift-modal-open {
         <span class="journey-flower">❀</span>
       </article>
     </div>
-    <div class="journey-bottom"><span class="journey-bottom-flower">✿</span><p>Trân trọng báo tin lễ thành hôn</p><span class="journey-bottom-flower">✿</span></div>
+    <div class="journey-invite" id="journeyInvite" hidden>
+      <div class="journey-invite-ornament" aria-hidden="true">✧　❀　✧</div>
+      <p class="journey-invite-kicker">THIỆP MỜI TRÂN TRỌNG</p>
+      <p class="journey-invite-label">Trân trọng kính mời</p>
+      <strong class="journey-invite-name" id="journeyGuestName"></strong>
+      <p class="journey-invite-note">Đến chung vui và chúc phúc cho ngày trọng đại của chúng mình</p>
+      <div class="journey-invite-meta">
+        <span><i aria-hidden="true">♡</i><b id="journeyInviteDate"></b></span>
+        <span><i aria-hidden="true">◷</i><b id="journeyInviteTime"></b></span>
+      </div>
+      <div class="journey-invite-ornament journey-invite-ornament-bottom" aria-hidden="true">❀</div>
+    </div>
+    <div class="journey-bottom"><span class="journey-bottom-flower">✿</span><p>Niềm vui trọn vẹn hơn khi có bạn bên cạnh</p><span class="journey-bottom-flower">✿</span></div>
   </div>
 </section>
 <section class="section reveal"><div class="section-tag">Save the date</div><h2>Ngày chúng mình chung đôi</h2><p class="sub">Sự hiện diện của bạn là niềm vui và niềm hạnh phúc lớn đối với gia đình chúng mình.</p><div class="calendar"><div class="month" id="calendarMonth">THÁNG 07 · 2027</div><div class="days" id="calendarDays"></div><div class="date-big" id="calendarDate">04</div><div id="calendarWeekday">THỨ BẢY</div></div><div class="countdown" id="countdown"><div class="timebox"><b id="dd">00</b><small>NGÀY</small></div><div class="timebox"><b id="hh">00</b><small>GIỜ</small></div><div class="timebox"><b id="mm">00</b><small>PHÚT</small></div><div class="timebox"><b id="ss">00</b><small>GIÂY</small></div></div></section>
@@ -1445,7 +1481,8 @@ $('heroDate').textContent=weekdayFmt(date)+' – '+weekdayFmt(endDate)+' · 12�
 $('calendarMonth').textContent='THÁNG 03';
 $('calendarDate').textContent='12–13';
 $('calendarWeekday').textContent=weekdayFmt(date)+' – '+weekdayFmt(endDate);
-$('eventTime').innerHTML='<strong>Thứ Sáu – Thứ Bảy</strong><br>Ngày 12–13 tháng 03 năm 2027';
+$('eventTime').textContent='Thứ Sáu – Thứ Bảy\nNgày 12–13 tháng 03 năm 2027';
+$('eventTime').style.whiteSpace='pre-line';
 $('eventPlace').innerHTML='<strong>'+CONFIG.place+'</strong><br>'+CONFIG.address;
 $('mapLink').href=CONFIG.mapUrl;
 
@@ -1497,25 +1534,42 @@ function showWeddingToast(element,message){
  element._toastTimer=setTimeout(()=>{element.style.display='none';},3200);
 }
 
-function setGuestName(name){
- invitationName=name||'';
+function setGuestName(name, eventDate, eventTime){
+ invitationName=(name||'').trim();
+ const dateValue=eventDate||CONFIG.date;
+ const timeValue=(eventTime||CONFIG.time||'').slice(0,5);
+ const d=new Date(dateValue+'T00:00:00');
+ const dateText=Number.isNaN(d.getTime())?'':d.toLocaleDateString('vi-VN',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'});
+ const timeText=timeValue?timeValue:'';
+ const lines=[];
+ if(invitationName) lines.push('Trân trọng kính mời: '+invitationName);
+ if(dateText) lines.push('Ngày: '+dateText);
+ if(timeText) lines.push('Giờ: '+timeText);
+ $('eventTime').textContent=lines.slice(1).join(' · ');
+ $('eventTime').style.whiteSpace='pre-line';
+ if(!invitationName){$('eventTime').textContent='Thứ Sáu – Thứ Bảy\nNgày 12–13 tháng 03 năm 2027';}
+ const inviteBox=$('journeyInvite');
+ if(inviteBox){
+  $('journeyGuestName').textContent=invitationName;
+  $('journeyInviteDate').textContent=dateText?'Ngày '+dateText:'';
+  $('journeyInviteTime').textContent=timeText?'Giờ '+timeText:'';
+  inviteBox.hidden=!invitationName;
+ }
  ['#rsvpForm input[name="name"]','#commentForm input[name="name"]'].forEach(selector=>{
   const input=document.querySelector(selector);
   if(input){
    input.readOnly=false;
    input.disabled=false;
    input.classList.remove('guest-prefilled');
-   if(invitationName && !input.value){
-    input.value=invitationName;
-   }
+   if(invitationName && !input.value) input.value=invitationName;
   }
  });
 }
 
 async function loadInvitation(){
  if(!invitationToken)return;
- const {data,error}=await sb.from('invitations').select('name').eq('token',invitationToken).eq('side',SIDE).maybeSingle();
- if(!error&&data){setGuestName(data.name);}
+ const {data,error}=await sb.from('invitations').select('name,event_date,event_time').eq('token',invitationToken).eq('side',SIDE).maybeSingle();
+ if(!error&&data){setGuestName(data.name,data.event_date,data.event_time);}
  else if(error){console.warn('Không tìm thấy thông tin thiệp:',error.message);}
 }
 
